@@ -1,0 +1,2323 @@
+<!doctype html>
+<html lang="bn"><head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1510">
+<title id="docTitle">Israt Jahan Sathi • Personal Profile</title>
+
+<!-- Firebase SDKs (Compat Version) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+/* =========================================================
+   0. RESET + CONTENT PROTECTION LAYER
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box;-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+img{-webkit-user-drag:none!important;user-drag:none!important;pointer-events:none!important}
+
+/* Blackout shield — covers everything during capture attempts */
+#privacyShield{display:none;position:fixed;inset:0;width:100vw;height:100vh;background:#000!important;z-index:2147483647!important;align-items:center;justify-content:center;flex-direction:column;color:#3a3a3a;font:600 13px/1.6 Arial,sans-serif;letter-spacing:2px;text-align:center}
+#privacyShield span{font-size:34px;margin-bottom:14px;opacity:.5}
+body.blackout-active .shell,body.blackout-active #preloader{filter:brightness(0)!important;opacity:0!important;visibility:hidden!important}
+body.blackout-active{background:#000!important}
+@media print{html,body{background:#000!important;display:none!important}}
+
+.protected-photo-wrapper{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
+.img-security-guard{position:absolute;inset:0;z-index:10;background:transparent;pointer-events:auto}
+.anti-theft-watermark{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.20);font:700 clamp(11px,2.2vw,16px)/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;transform:rotate(-18deg);text-shadow:0 1px 3px rgba(0,0,0,.7);text-align:center;padding:0 10px;background-image:repeating-linear-gradient(-45deg,rgba(241,213,139,.07) 0 2px,transparent 2px 46px)}
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+:root{
+  --gold:#e3c07a; --gold-2:#f6e3b0; --gold-deep:#a8843c;
+  --lime:#cfe0a8; --green:#1d4432; --green-2:#122b1f; --green-3:#0a1510;
+  --ink:#f6f4ec; --muted:#b9c9b6;
+  --glass:rgba(28,58,42,.55);
+  --line:rgba(207,224,168,.22);
+  --shadow-1:0 2px 6px rgba(0,0,0,.35);
+  --shadow-2:0 14px 34px -10px rgba(0,0,0,.65);
+  --shadow-3:0 30px 70px -20px rgba(0,0,0,.8);
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+body{
+  background:#07100b;color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* =========================================================
+   2. PRELOADER — premium 3D intro
+   ========================================================= */
+#preloader{
+  position:fixed;inset:0;z-index:9000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 40%,#12301f 0%,#08150e 45%,#040a07 100%);
+  transition:opacity .9s var(--ease),visibility .9s;
+  overflow:hidden;
+}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+#preloader::before{
+  content:"";position:absolute;inset:-30%;
+  background:
+    radial-gradient(circle at 30% 30%,rgba(227,192,122,.16),transparent 45%),
+    radial-gradient(circle at 70% 65%,rgba(120,200,150,.14),transparent 45%),
+    radial-gradient(circle at 50% 90%,rgba(227,192,122,.10),transparent 50%);
+  animation:auroraSpin 18s linear infinite;
+  filter:blur(30px);
+}
+@keyframes auroraSpin{to{transform:rotate(360deg)}}
+
+.pl-stage{position:relative;width:min(78vw,300px);height:min(78vw,300px);display:grid;place-items:center;perspective:900px}
+.pl-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(227,192,122,.28);transform-style:preserve-3d}
+.pl-ring.r1{animation:ringSpin 7s linear infinite;border-top-color:var(--gold);border-right-color:rgba(227,192,122,.05)}
+.pl-ring.r2{inset:14%;animation:ringSpin 5s linear infinite reverse;border-bottom-color:var(--lime);border-left-color:rgba(207,224,168,.05)}
+.pl-ring.r3{inset:28%;animation:ringSpin 9s linear infinite;border-left-color:var(--gold-2);border-top-color:rgba(227,192,122,.05)}
+@keyframes ringSpin{to{transform:rotate3d(1,.6,.2,360deg)}}
+
+.pl-core{
+  position:relative;width:38%;height:38%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f8ecc8,#d9b66b 45%,#8a6a2c 100%);
+  box-shadow:0 0 40px rgba(227,192,122,.55),0 0 90px rgba(227,192,122,.22),inset 0 -8px 20px rgba(0,0,0,.35);
+  display:grid;place-items:center;
+  animation:corePulse 3.2s ease-in-out infinite;
+}
+.pl-core span{font:italic 700 clamp(20px,6vw,30px)/1 Georgia,serif;color:#1a2b1e;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+@keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+.pl-orbit{position:absolute;inset:0;animation:ringSpin 12s linear infinite}
+.pl-orbit i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 12px var(--gold);top:-3px;left:50%}
+.pl-orbit.o2{animation-duration:16s;animation-direction:reverse}
+.pl-orbit.o2 i{background:var(--lime);box-shadow:0 0 12px var(--lime);width:5px;height:5px}
+
+.pl-brand{margin-top:34px;text-align:center;position:relative;z-index:2}
+.pl-brand h2{margin:0;font:italic 400 clamp(22px,5.4vw,32px)/1.2 Georgia,serif;color:var(--gold-2);letter-spacing:.5px;text-shadow:0 2px 18px rgba(227,192,122,.35)}
+.pl-brand p{margin:8px 0 0;font:600 10px/1 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:rgba(207,224,168,.65)}
+
+.pl-bar-wrap{margin-top:30px;width:min(72vw,300px);position:relative;z-index:2}
+.pl-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;position:relative}
+.pl-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8a6a2c,var(--gold),var(--gold-2));box-shadow:0 0 14px rgba(227,192,122,.8);transition:width .25s linear}
+.pl-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 10px/1 Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:rgba(207,224,168,.6)}
+.pl-pct{color:var(--gold-2);font-size:12px;letter-spacing:1px}
+
+#soundHint{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:none;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:99px;cursor:pointer;
+  background:rgba(227,192,122,.10);border:1px solid rgba(227,192,122,.4);
+  color:var(--gold-2);font:600 11px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;
+  backdrop-filter:blur(8px);z-index:3;animation:fadeUp .6s var(--ease) both;
+}
+#soundHint.show{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* =========================================================
+   3. AMBIENT 3D BACKGROUND
+   ========================================================= */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-layer .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.orb.a{width:46vw;height:46vw;left:-12vw;top:-10vw;background:radial-gradient(circle,#2f7a52,transparent 70%);animation:float1 22s ease-in-out infinite}
+.orb.b{width:40vw;height:40vw;right:-10vw;top:22vh;background:radial-gradient(circle,#8a6a2c,transparent 70%);animation:float2 26s ease-in-out infinite}
+.orb.c{width:52vw;height:52vw;left:18vw;bottom:-22vw;background:radial-gradient(circle,#1d5c3c,transparent 70%);animation:float3 30s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,5vh,0) scale(1.12)}}
+@keyframes float2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-7vw,-6vh,0) scale(1.15)}}
+@keyframes float3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-8vh,0) scale(1.1)}}
+.bg-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(207,224,168,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(207,224,168,.10) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 78%)}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 30%,rgba(4,10,7,.75) 100%)}
+
+/* =========================================================
+   4. SHELL — 3D glass frame
+   ========================================================= */
+.shell{
+  position:relative;z-index:1;
+  width:min(100%,960px);margin:0 auto;min-height:100vh;
+  padding:clamp(10px,2.4vw,22px);
+  background:linear-gradient(165deg,rgba(30,66,47,.72),rgba(10,24,17,.88) 55%,rgba(8,18,13,.94));
+  border:1px solid rgba(207,224,168,.20);
+  border-radius:clamp(18px,3vw,34px);
+  box-shadow:var(--shadow-3),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.5);
+  backdrop-filter:blur(18px) saturate(1.15);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);
+  overflow:hidden;
+  transform-style:preserve-3d;
+}
+.shell::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(227,192,122,.10),transparent 30%,transparent 70%,rgba(207,224,168,.08));
+  mix-blend-mode:screen;
+}
+.shell::after{
+  content:"";position:absolute;inset:8px;border-radius:calc(clamp(18px,3vw,34px) - 8px);
+  border:1px solid rgba(227,192,122,.14);pointer-events:none;
+}
+main{position:relative;z-index:2;padding:clamp(6px,2vw,18px)}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero{text-align:center;padding:clamp(10px,3vw,26px) 6px 10px;position:relative}
+.portrait-stage{position:relative;display:inline-block;perspective:800px;margin-bottom:6px}
+.portrait-stage::before{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(227,192,122,.0),rgba(227,192,122,.55),rgba(207,224,168,.35),rgba(227,192,122,.0));
+  filter:blur(14px);animation:ringSpin 9s linear infinite;z-index:0;
+}
+.portrait{
+  position:relative;z-index:1;
+  width:min(40vw,240px);height:min(40vw,240px);max-width:240px;max-height:240px;
+  border-radius:50%;object-fit:cover;display:block;
+  padding:5px;border:2px solid rgba(227,192,122,.85);
+  background:linear-gradient(160deg,#0d2418,#07130d);
+  box-shadow:0 0 0 6px rgba(227,192,122,.08),0 18px 40px -12px rgba(0,0,0,.85),0 0 60px rgba(227,192,122,.22);
+  animation:portraitFloat 6s ease-in-out infinite;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.portrait-stage:hover .portrait{transform:scale(1.03) rotateY(4deg);box-shadow:0 0 0 8px rgba(227,192,122,.12),0 24px 50px -12px rgba(0,0,0,.9),0 0 80px rgba(227,192,122,.35)}
+@keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+h1{
+  font-size:clamp(28px,6vw,50px);font-style:italic;font-weight:400;
+  margin:14px 0 6px;line-height:1.08;letter-spacing:.3px;
+  background:linear-gradient(180deg,#fff8e4 0%,var(--gold-2) 40%,var(--gold) 70%,#a8843c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 14px rgba(227,192,122,.28));
+}
+.intro-title{display:flex;align-items:center;justify-content:center;gap:14px;font:600 clamp(11px,2.4vw,13px)/1 Arial,sans-serif;letter-spacing:3.4px;text-transform:uppercase;margin:10px 0 4px;color:rgba(207,224,168,.85)}
+.intro-title::before,.intro-title::after{content:"";height:1px;flex:1;max-width:90px;background:linear-gradient(90deg,transparent,rgba(227,192,122,.6))}
+.intro-title::after{background:linear-gradient(90deg,rgba(227,192,122,.6),transparent)}
+#adminHeartTrigger{color:var(--gold);cursor:pointer;display:inline-block;padding:2px 6px;font-size:15px;transition:transform .15s ease,filter .2s;filter:drop-shadow(0 0 6px rgba(227,192,122,.6))}
+#adminHeartTrigger:active{transform:scale(1.45)}
+.welcome{font-size:clamp(14px,2.6vw,18px);line-height:1.65;text-align:center;margin:14px auto 22px;max-width:640px;color:rgba(246,244,236,.82);font-family:Arial,Helvetica,sans-serif}
+
+/* =========================================================
+   6. NAV BUTTONS — 3D
+   ========================================================= */
+.nav{display:grid;gap:12px;max-width:520px;margin:0 auto;perspective:1000px}
+.navbtn{
+  position:relative;display:flex;align-items:center;width:100%;min-height:58px;
+  border-radius:18px;border:1px solid rgba(207,224,168,.24);
+  background:linear-gradient(150deg,rgba(45,92,66,.85),rgba(18,43,31,.95));
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 10px 24px -10px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.4);
+  color:var(--gold-2);cursor:pointer;padding:10px 18px;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+  transform-style:preserve-3d;overflow:hidden;font-family:inherit;
+}
+.navbtn::before{
+  content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:skewX(-18deg);transition:left .7s var(--ease);
+}
+.navbtn:hover::before{left:120%}
+.navbtn:hover{transform:translateY(-3px) rotateX(4deg);border-color:rgba(227,192,122,.55);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 20px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(227,192,122,.18)}
+.navbtn:active{transform:translateY(0) scale(.985)}
+.nav-icon-slot{width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;font-size:21px;margin-right:14px;border-radius:12px;background:rgba(227,192,122,.10);border:1px solid rgba(227,192,122,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.nav-icon-slot img{width:24px;height:24px;object-fit:cover;border-radius:6px}
+.nav-btn-text{flex:1;text-align:left;font:600 clamp(14px,2.6vw,16px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{margin-left:auto;font-size:20px;color:rgba(207,224,168,.7);flex-shrink:0;transition:transform .3s var(--ease)}
+.navbtn:hover .chev{transform:translateX(4px);color:var(--gold)}
+
+/* =========================================================
+   7. VIEWS / BOXES / CARDS
+   ========================================================= */
+.view{display:none}
+.view.active{display:block;animation:viewIn .5s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.subpage{padding:6px 2px 20px}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(207,224,168,.3);border-radius:99px;
+  background:rgba(29,68,50,.7);color:var(--gold-2);
+  padding:10px 20px;font:600 13px/1 Arial,sans-serif;letter-spacing:1px;
+  margin-bottom:18px;cursor:pointer;transition:.3s var(--ease);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.8);
+}
+.back:hover{background:rgba(45,92,66,.9);border-color:rgba(227,192,122,.5);transform:translateX(-3px)}
+.box{
+  position:relative;border:1px solid rgba(207,224,168,.18);border-radius:24px;
+  padding:clamp(16px,3.4vw,28px);
+  background:linear-gradient(160deg,rgba(33,72,52,.55),rgba(12,28,20,.75));
+  box-shadow:var(--shadow-2),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.box h2{
+  text-align:center;font-size:clamp(22px,4.6vw,34px);font-weight:400;font-style:italic;
+  margin:2px 0 22px;letter-spacing:.4px;
+  background:linear-gradient(180deg,#fff8e4,var(--gold) 60%,#a8843c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{border:1px solid rgba(207,224,168,.18);background:rgba(29,68,50,.5);border-radius:14px;padding:12px}
+.label{color:var(--lime);font:600 10px/1.4 Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:7px;display:block}
+.value{font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.note{font-family:Arial,Helvetica,sans-serif;color:rgba(185,201,182,.85);font-size:12.5px;line-height:1.6;margin-top:12px}
+
+/* Premium info cards with 3D tilt */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;perspective:900px}
+.premium-card{
+  position:relative;border:1px solid rgba(207,224,168,.20);
+  background:linear-gradient(150deg,rgba(41,84,60,.75),rgba(16,38,27,.9));
+  border-radius:18px;padding:18px 16px 16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 14px 30px -14px rgba(0,0,0,.9);
+  overflow:hidden;transform-style:preserve-3d;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;
+}
+.premium-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:4px;background:linear-gradient(180deg,var(--gold-2),rgba(207,224,168,.3))}
+.premium-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,rgba(227,192,122,.14),transparent 60%);opacity:0;transition:opacity .4s}
+.premium-card:hover{transform:translateY(-4px) rotateX(3deg);border-color:rgba(227,192,122,.45);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 44px -18px rgba(0,0,0,.95)}
+.premium-card:hover::after{opacity:1}
+.premium-card .pc-label{font:600 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.8px;color:rgba(227,192,122,.9);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.premium-card .pc-value{font-size:17px;line-height:1.5;color:#fff8e7;overflow-wrap:anywhere;position:relative;z-index:1}
+
+.education-card{padding:20px 18px}
+.edu-head{display:flex;gap:13px;align-items:center;margin-bottom:14px}
+.edu-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(227,192,122,.18),rgba(227,192,122,.05));border:1px solid rgba(227,192,122,.4);font-size:23px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.edu-title{font:600 10px/1.4 Arial,sans-serif;color:rgba(227,192,122,.9);text-transform:uppercase;letter-spacing:1.4px}
+.edu-name{font-size:17px;color:#fff8e7;line-height:1.4;margin-top:5px}
+.edu-details{border-top:1px solid rgba(255,255,255,.10);padding-top:12px;font:13px/1.7 Arial,sans-serif;color:rgba(208,223,208,.9)}
+
+/* =========================================================
+   8. GALLERY
+   ========================================================= */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:1000px}
+.photo-card{
+  position:relative;border:1px solid rgba(207,224,168,.22);border-radius:16px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(41,84,60,.7),rgba(14,32,23,.9));
+  cursor:pointer;box-shadow:0 12px 26px -14px rgba(0,0,0,.9);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;
+  transform-style:preserve-3d;
+}
+.photo-card:hover{transform:translateY(-5px) scale(1.02);border-color:rgba(227,192,122,.55);box-shadow:0 24px 44px -18px rgba(0,0,0,.95),0 0 0 1px rgba(227,192,122,.2)}
+.photo-card .protected-photo-wrapper{aspect-ratio:1}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .4s}
+.photo-card:hover img{transform:scale(1.06)}
+.caption{text-align:center;padding:9px 8px;color:var(--gold-2);font:600 12px/1.4 Arial,sans-serif;letter-spacing:.3px;overflow-wrap:anywhere;background:rgba(8,20,14,.6);border-top:1px solid rgba(207,224,168,.12)}
+
+#detailImg{display:block;width:100%;max-height:66vh;object-fit:contain;margin:auto;border-radius:14px;background:#06100a}
+.detail-stats-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0 8px;padding:10px 16px;background:rgba(12,30,21,.8);border:1px solid rgba(207,224,168,.2);border-radius:99px;flex-wrap:wrap}
+.stat-pill{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Arial,sans-serif;color:var(--lime)}
+.like-btn{border-radius:99px;padding:8px 18px;font:600 13px/1 Arial,sans-serif;display:inline-flex;align-items:center;gap:8px;background:rgba(29,68,50,.9);color:var(--gold-2);border:1px solid rgba(207,224,168,.3);cursor:pointer;transition:.3s var(--ease)}
+.like-btn:hover{background:rgba(45,92,66,1);transform:translateY(-1px)}
+.like-btn.liked{background:linear-gradient(135deg,#c0392b,#e74c3c);border-color:#ff8a80;color:#fff;box-shadow:0 0 20px rgba(231,76,60,.4)}
+
+/* =========================================================
+   9. SOCIAL CARDS
+   ========================================================= */
+.social-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;perspective:900px}
+.social-card-premium{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(150deg,rgba(41,84,60,.75),rgba(14,32,23,.92));
+  border:1px solid rgba(207,224,168,.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 14px 30px -14px rgba(0,0,0,.9);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+  position:relative;overflow:hidden;transform-style:preserve-3d;
+}
+.social-card-premium:hover{transform:translateY(-4px) rotateX(3deg);border-color:rgba(227,192,122,.5);box-shadow:0 24px 44px -18px rgba(0,0,0,.95)}
+.social-icon-wrapper{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px -6px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+.social-details{flex:1;min-width:0}
+.social-platform-title{font:700 15px/1.3 Arial,sans-serif;color:#fff;display:flex;align-items:center;gap:6px}
+.social-verified-badge{color:#4da3ff;font-size:13px}
+.social-url-text{font:11.5px/1.4 Arial,sans-serif;color:rgba(201,216,162,.8);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.social-visit-btn{padding:9px 16px;border-radius:99px;font:700 12px/1 Arial,sans-serif;cursor:pointer;border:none;color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.7);display:inline-flex;align-items:center;gap:5px;transition:transform .25s var(--ease),opacity .2s}
+.social-visit-btn:hover:not(:disabled){transform:scale(1.05)}
+.social-visit-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* =========================================================
+   10. TABLE / FOOTER
+   ========================================================= */
+table{width:100%;border-collapse:collapse;font-size:15px;font-family:Arial,Helvetica,sans-serif}
+td,th{padding:13px 12px;border-bottom:1px solid rgba(207,224,168,.16);text-align:left}
+th{color:var(--gold-2);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:rgba(227,192,122,.06)}
+footer{text-align:center;color:rgba(227,192,122,.85);padding:22px 8px 14px;font-size:clamp(12px,2.4vw,15px);font-family:Arial,Helvetica,sans-serif}
+footer .credit{border-top:1px solid rgba(207,224,168,.16);margin:12px auto 0;padding-top:12px;max-width:420px;line-height:1.7;font-size:12px;color:rgba(185,201,182,.7)}
+
+/* =========================================================
+   11. ADMIN (preserved)
+   ========================================================= */
+#adminModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:16px}
+#adminModal.show{display:flex}
+.modal-box{background:linear-gradient(150deg,#1f4330,#0d1f16);border:1px solid rgba(227,192,122,.5);padding:26px;border-radius:22px;width:min(100%,380px);box-shadow:0 30px 70px -20px #000;text-align:center}
+.admin-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(207,224,168,.25);background:rgba(8,20,14,.9);color:#fff;margin:7px 0;font-size:15px;box-sizing:border-box;font-family:Arial,sans-serif}
+.admin-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,192,122,.12)}
+.action{background:rgba(29,68,50,.9);border:1px solid rgba(207,224,168,.3);color:var(--gold-2);border-radius:99px;padding:11px 20px;font:600 14px/1 Arial,sans-serif;cursor:pointer;transition:.25s var(--ease)}
+.action:hover{background:rgba(45,92,66,1);transform:translateY(-1px)}
+
+#adminDashboardView{position:fixed;inset:0;background:#0a1510;z-index:9990;display:none;flex-direction:column;overflow:hidden}
+#adminDashboardView.active{display:flex}
+.adm-topbar{height:62px;background:linear-gradient(180deg,#173424,#102a1c);border-bottom:1px solid rgba(207,224,168,.2);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:var(--gold-2);box-shadow:0 4px 14px -6px #000;z-index:30;position:relative;flex-shrink:0}
+.adm-hamburger{background:none;border:none;color:var(--gold-2);font-size:24px;cursor:pointer;padding:4px 8px;border-radius:8px}
+.adm-avatar-box{position:relative;display:flex;align-items:center;cursor:pointer;padding:4px}
+.adm-avatar-img{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:#234b35;padding:2px;box-shadow:0 0 12px rgba(241,213,139,.4);pointer-events:auto!important;transition:transform .2s ease}
+.adm-avatar-box:hover .adm-avatar-img{transform:scale(1.08)}
+.adm-dropdown{position:absolute;top:56px;right:14px;background:#193626;border:1px solid rgba(227,192,122,.5);border-radius:14px;width:210px;box-shadow:0 16px 40px -10px #000;display:none;flex-direction:column;overflow:hidden;z-index:9999}
+.adm-dropdown.open{display:flex}
+.adm-dd-head{padding:11px 18px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:rgba(201,216,162,.7);background:#142c20;border-bottom:1px solid #28543a}
+.adm-dropdown-item{padding:13px 18px;color:#f5f5f0;font-size:14px;text-align:left;background:transparent;border:none;border-bottom:1px solid #28543a;cursor:pointer;display:flex;align-items:center;gap:10px;font-family:inherit;width:100%}
+.adm-dropdown-item:hover{background:#234b35;color:var(--gold)}
+.adm-dropdown-item:last-child{border-bottom:none;color:#ff9e9e}
+.adm-dropdown-item:last-child:hover{background:#451c1c;color:#ff6b6b}
+.adm-sidebar{position:absolute;top:62px;bottom:0;left:0;width:262px;background:#0f2418;border-right:1px solid rgba(207,224,168,.2);box-shadow:6px 0 20px -8px #000;transform:translateX(-100%);transition:transform .32s var(--ease);z-index:25;display:flex;flex-direction:column;padding:12px 0;overflow-y:auto}
+.adm-sidebar.open{transform:translateX(0)}
+.adm-sidebar-overlay{display:none;position:absolute;top:62px;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);z-index:20}
+.adm-sidebar-overlay.open{display:block}
+.adm-side-btn{display:flex;align-items:center;gap:12px;padding:13px 20px;background:transparent;border:none;color:#e8ecd8;font-size:14.5px;cursor:pointer;width:100%;text-align:left;font-family:inherit;border-left:3px solid transparent;transition:.2s}
+.adm-side-btn:hover,.adm-side-btn.active{background:#1b3d2a;color:var(--gold);border-left-color:var(--gold)}
+.adm-content{flex:1;overflow-y:auto;padding:18px;max-width:1000px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
+.adm-card{background:linear-gradient(150deg,#193626,#102a1c);border:1px solid rgba(207,224,168,.18);border-radius:18px;padding:20px;margin-bottom:16px}
+.adm-card h3{color:var(--gold-2);margin:0 0 16px;font-size:20px;border-bottom:1px solid rgba(207,224,168,.16);padding-bottom:10px;font-weight:400;font-style:italic}
+.adm-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.adm-tab{background:#234b35;border:1px solid rgba(207,224,168,.25);color:#fff;padding:9px 18px;border-radius:99px;cursor:pointer;font:600 13px/1 Arial,sans-serif}
+.adm-tab.active{background:linear-gradient(135deg,var(--gold),#c9a45c);color:#0a1510;font-weight:700;border-color:transparent}
+.adm-photo-item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#1b3d2a;border:1px solid rgba(207,224,168,.16);padding:10px 14px;border-radius:14px;margin-bottom:10px;position:relative}
+.adm-photo-thumb{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid rgba(227,192,122,.5);flex-shrink:0}
+.adm-photo-info{flex:1;min-width:0}
+.adm-photo-title{font:700 15px/1.3 Arial,sans-serif;color:var(--gold-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-photo-stats{font:11.5px/1.4 Arial,sans-serif;color:rgba(201,216,162,.85);margin-top:4px}
+.adm-action-container{position:relative}
+.adm-action-btn{padding:8px 16px;font:600 13px/1 Arial,sans-serif;border-radius:99px;background:#183626;border:1px solid rgba(207,224,168,.3);color:var(--gold-2);cursor:pointer}
+.adm-photo-dropdown{position:absolute;top:110%;right:0;background:#142c20;border:1px solid rgba(227,192,122,.5);border-radius:12px;min-width:140px;box-shadow:0 12px 30px -8px #000;display:none;flex-direction:column;z-index:20;overflow:hidden}
+.adm-photo-dropdown.show{display:flex}
+.adm-photo-dropdown button{background:transparent;border:none;border-bottom:1px solid #234b35;padding:11px 14px;color:#fff;text-align:left;cursor:pointer;font:13px/1 Arial,sans-serif}
+.adm-photo-dropdown button:hover{background:#234b35;color:var(--gold)}
+.adm-photo-dropdown button:last-child{border-bottom:none;color:#ff8888}
+.adm-photo-dropdown button:last-child:hover{background:#4d1b1b;color:#ff5555}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:10px}
+.stat-card{background:linear-gradient(150deg,#234b35,#163323);border:1px solid rgba(207,224,168,.22);border-radius:16px;padding:18px;text-align:center;box-shadow:0 10px 24px -12px #000}
+.stat-number{font-size:34px;font-weight:700;color:var(--gold-2);margin:6px 0;line-height:1;font-family:Arial,sans-serif}
+.stat-label{font:600 10px/1.4 Arial,sans-serif;color:rgba(201,216,162,.9);text-transform:uppercase;letter-spacing:1.4px}
+.setting-block{background:#1b3d2a;border:1px solid rgba(207,224,168,.16);border-radius:14px;padding:14px;margin-bottom:14px}
+.setting-title{font:700 15px/1.3 Arial,sans-serif;color:var(--gold-2);margin-bottom:10px}
+.btn-setting-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;background:#132a1e;padding:10px;border-radius:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.5px}
+.badge-active{background:rgba(46,204,113,.18);color:#5ee89a}
+.badge-disabled{background:rgba(231,76,60,.18);color:#ff8a80}
+
+/* =========================================================
+   11b. AUTH / USER SYSTEM
+   ========================================================= */
+#authBtn{
+  position:absolute;top:clamp(10px,2.4vw,18px);right:clamp(10px,2.4vw,18px);
+  z-index:60;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px 7px 8px;border-radius:99px;cursor:pointer;
+  background:linear-gradient(150deg,rgba(45,92,66,.92),rgba(18,43,31,.96));
+  border:1px solid rgba(227,192,122,.45);color:var(--gold-2);
+  font:600 12.5px/1 Arial,sans-serif;letter-spacing:.6px;
+  box-shadow:0 8px 22px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  backdrop-filter:blur(10px);
+}
+#authBtn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 14px 30px -12px rgba(0,0,0,.95),0 0 0 1px rgba(227,192,122,.25)}
+#authBtn .ab-ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(227,192,122,.16);border:1px solid rgba(227,192,122,.35);font-size:14px;overflow:hidden;flex-shrink:0}
+#authBtn .ab-ico img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#authBtn .ab-txt{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);z-index:10000;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#authModal.show{display:flex}
+.auth-box{background:linear-gradient(155deg,#1f4330,#0b1a12);border:1px solid rgba(227,192,122,.45);padding:clamp(18px,4vw,28px);border-radius:24px;width:min(100%,420px);box-shadow:0 40px 90px -30px #000;position:relative;max-height:92vh;overflow-y:auto}
+.auth-close{position:absolute;top:10px;right:12px;background:none;border:none;color:rgba(207,224,168,.7);font-size:24px;cursor:pointer;line-height:1;padding:4px 8px}
+.auth-close:hover{color:var(--gold)}
+.auth-tabs{display:flex;gap:6px;margin:6px 0 18px;background:rgba(8,20,14,.7);padding:5px;border-radius:99px;border:1px solid rgba(207,224,168,.18)}
+.auth-tab{flex:1;padding:10px;border-radius:99px;border:none;background:transparent;color:rgba(207,224,168,.8);font:600 13px/1 Arial,sans-serif;cursor:pointer;transition:.25s}
+.auth-tab.active{background:linear-gradient(135deg,var(--gold),#c9a45c);color:#0a1510;font-weight:700}
+.auth-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:12px;background:#fff;color:#1a1a1a;border:none;font:600 14px/1 Arial,sans-serif;cursor:pointer;margin-bottom:14px;transition:transform .2s,box-shadow .2s}
+.auth-google:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+.auth-or{display:flex;align-items:center;gap:10px;color:rgba(207,224,168,.55);font:600 10px/1 Arial,sans-serif;letter-spacing:2px;margin:2px 0 12px}
+.auth-or::before,.auth-or::after{content:"";height:1px;flex:1;background:rgba(207,224,168,.2)}
+.auth-msg{font:600 12.5px/1.5 Arial,sans-serif;margin-top:10px;text-align:center;min-height:18px}
+.auth-msg.err{color:#ff8a80}
+.auth-msg.ok{color:#7ee2a8}
+.auth-submit{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),#c9a45c);color:#0a1510;font:700 14px/1 Arial,sans-serif;cursor:pointer;margin-top:6px;transition:transform .2s,filter .2s}
+.auth-submit:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+
+/* User profile page */
+.profile-hero{text-align:center;padding:8px 0 4px}
+.profile-avatar{width:min(34vw,150px);height:min(34vw,150px);border-radius:50%;object-fit:cover;border:3px solid rgba(227,192,122,.8);padding:4px;background:linear-gradient(160deg,#0d2418,#07130d);box-shadow:0 0 0 6px rgba(227,192,122,.08),0 18px 40px -12px rgba(0,0,0,.85),0 0 50px rgba(227,192,122,.25);margin:0 auto 14px;display:block}
+.profile-name{font-size:clamp(22px,5vw,34px);font-style:italic;font-weight:400;margin:0 0 4px;background:linear-gradient(180deg,#fff8e4,var(--gold) 60%,#a8843c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.profile-username{font:600 13px/1 Arial,sans-serif;color:var(--lime);letter-spacing:1.5px;margin-bottom:4px}
+.profile-email{font:12.5px/1.4 Arial,sans-serif;color:rgba(185,201,182,.8);margin-bottom:16px;overflow-wrap:anywhere}
+.profile-link-box{display:flex;gap:8px;align-items:center;background:rgba(8,20,14,.8);border:1px solid rgba(207,224,168,.22);border-radius:12px;padding:10px 12px;margin:0 auto 16px;max-width:520px}
+.profile-link-box input{flex:1;min-width:0;background:transparent;border:none;color:var(--gold-2);font:12.5px/1.4 Arial,sans-serif;outline:none}
+.profile-link-box button{flex-shrink:0;padding:8px 14px;border-radius:99px;border:1px solid rgba(227,192,122,.4);background:rgba(227,192,122,.12);color:var(--gold-2);font:600 12px/1 Arial,sans-serif;cursor:pointer}
+.profile-link-box button:hover{background:rgba(227,192,122,.22)}
+.profile-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+
+/* Users admin list */
+.user-row{display:flex;align-items:center;gap:14px;background:#1b3d2a;border:1px solid rgba(207,224,168,.16);padding:10px 14px;border-radius:14px;margin-bottom:10px}
+.user-row img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(227,192,122,.6);flex-shrink:0;background:#0d2418}
+.user-row .u-info{flex:1;min-width:0}
+.user-row .u-name{font:700 15px/1.3 Arial,sans-serif;color:var(--gold-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-row .u-meta{font:11.5px/1.4 Arial,sans-serif;color:rgba(201,216,162,.85);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-row .u-view{padding:8px 16px;border-radius:99px;background:#183626;border:1px solid rgba(207,224,168,.3);color:var(--gold-2);font:600 13px/1 Arial,sans-serif;cursor:pointer;flex-shrink:0}
+.user-row .u-view:hover{background:#234b35;border-color:var(--gold)}
+
+/* Scope banner */
+#scopeBanner{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(227,192,122,.16),rgba(227,192,122,.05));border:1px solid rgba(227,192,122,.45);border-radius:12px;padding:10px 14px;margin-bottom:14px;font:600 12.5px/1.4 Arial,sans-serif;color:var(--gold-2);flex-wrap:wrap}
+#scopeBanner.show{display:flex}
+#scopeBanner button{margin-left:auto;padding:7px 14px;border-radius:99px;border:1px solid rgba(227,192,122,.5);background:rgba(227,192,122,.15);color:var(--gold-2);font:600 12px/1 Arial,sans-serif;cursor:pointer}
+
+/* =========================================================
+   12. RESPONSIVE
+   ========================================================= */
+@media(max-width:560px){
+  .shell{padding:8px;border-radius:20px}
+  .gallery{gap:7px}
+  .caption{font-size:10.5px;padding:7px 4px}
+  .navbtn{min-height:54px;padding:9px 14px}
+  .nav-icon-slot{width:36px;height:36px;font-size:19px;margin-right:11px}
+  .btn-setting-row{grid-template-columns:1fr}
+  .detail-stats-bar{gap:10px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style></head><body>
+
+<!-- ============ PRIVACY BLACKOUT SHIELD ============ -->
+<div id="privacyShield"><span>🔒</span>CONTENT PROTECTED<br>SCREEN CAPTURE BLOCKED</div>
+
+<!-- ============ PREMIUM PRELOADER ============ -->
+<div id="preloader">
+  <div class="pl-stage">
+    <div class="pl-ring r1"></div>
+    <div class="pl-ring r2"></div>
+    <div class="pl-ring r3"></div>
+    <div class="pl-orbit"><i></i></div>
+    <div class="pl-orbit o2"><i></i></div>
+    <div class="pl-core"><span>IJS</span></div>
+  </div>
+  <div class="pl-brand">
+    <h2 id="plName">Israt Jahan Sathi</h2>
+    <p>Personal Profile</p>
+  </div>
+  <div class="pl-bar-wrap">
+    <div class="pl-bar"><div class="pl-bar-fill" id="plFill"></div></div>
+    <div class="pl-meta"><span id="plStatus">Preparing experience</span><span class="pl-pct" id="plPct">0%</span></div>
+  </div>
+  <div id="soundHint">🔊 Tap for sound</div>
+  <audio id="bgm" loop preload="auto" src="https://static.teamily.ai/sites/f1b37c34-8acd-4b63-8fa8-2a426beecc43/audios/premium_intro_theme/premium_intro_theme.mp3?tk=c2l0ZTpmMWIzN2MzNC04YWNkLTRiNjMtOGZhOC0yYTQyNmJlZWNjNDMvYXVkaW9zL3ByZW1pdW1faW50cm9fdGhlbWU6MTc5NzA2Mzk0OA.N2RlZTY2MWEzZjZiOTY4MTYyM2Y2OWVkYTAwMjQ3NzQ"></audio>
+</div>
+
+<!-- ============ AMBIENT BACKGROUND ============ -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="bg-grid"></div><div class="bg-vignette"></div>
+</div>
+
+<div class="shell">
+<button id="authBtn" onclick="openAuthModal()" title="Login / Register">
+  <span class="ab-ico" id="authBtnIco">👤</span>
+  <span class="ab-txt" id="authBtnTxt">Login</span>
+</button>
+<main>
+<section id="home" class="view active"><div class="hero">
+<div class="portrait-stage">
+  <div class="protected-photo-wrapper" style="border-radius:50%">
+    <img class="portrait" id="userPortrait" src="https://i.postimg.cc/tCbnFKF3/IMG-20261129-155317-858.jpg" alt="Profile Photo">
+    <div class="img-security-guard" style="border-radius:50%"></div>
+  </div>
+</div>
+
+<h1 id="userProfileName">Israt Jahan Sathi</h1>
+
+<div class="intro-title">Personal <span id="adminHeartTrigger" onclick="heartTap()" title="Admin Entry">♥</span> Introduction</div>
+
+<p class="welcome" id="userWelcomeText">Welcome to my personal profile. Explore my photos, address, education and academic timeline.</p>
+
+<div class="nav" id="homeNavContainer"></div>
+</div>
+
+<footer>✦ ❧ ★ ❧ ✦<div class="credit">© 2026 Israt Jahan Sathi • All Rights Reserved<br>Designed with ❤️</div></footer>
+</section>
+
+<section id="gallery" class="view subpage"><button class="back" onclick="show('home')">‹ Home</button><div class="box"><h2>Gallery</h2><p class="note" style="text-align:center">Tap any photo to open its title and details.</p><div id="galleryGrid" class="gallery"></div></div></section>
+
+<section id="photoDetail" class="view subpage">
+  <button class="back" onclick="show('gallery')">‹ Gallery</button>
+  <div class="box">
+    <h2>Photo Details</h2>
+    <div class="protected-photo-wrapper" style="border-radius:16px;border:1px solid rgba(227,192,122,.5)">
+      <img id="detailImg" alt="Protected photo">
+      <div class="anti-theft-watermark" id="detailWatermark">PROTECTED • ISRAT JAHAN SATHI</div>
+      <div class="img-security-guard"></div>
+    </div>
+    <div class="detail-stats-bar">
+      <div class="stat-pill"><span>👁️</span> <span id="detailViews">0</span> Views</div>
+      <button class="like-btn" id="detailLikeBtn" onclick="handleLikeClick()">
+        <span id="detailLikeIcon">❤️</span> <span id="detailLikes">0</span> Likes
+      </button>
+    </div>
+    <h2 id="detailTitle" style="margin:10px 0 6px;font-size:clamp(19px,4vw,26px)"></h2>
+    <p id="detailText" class="note" style="text-align:center"></p>
+  </div>
+</section>
+
+<section id="address" class="view subpage"><button class="back" onclick="show('home')">‹ Home</button><div class="box"><h2>Residential Address</h2><div id="addressFields" class="info-grid"></div></div></section>
+<section id="education" class="view subpage"><button class="back" onclick="show('home')">‹ Home</button><div class="box"><h2>Educational Background</h2><div id="educationFields" class="info-grid"></div></div></section>
+<section id="timeline" class="view subpage"><button class="back" onclick="show('home')">‹ Home</button><div class="box"><h2>Academic Timeline</h2><table><thead><tr><th>Class / Level</th><th>Year</th></tr></thead><tbody id="timelineRows"></tbody></table><p class="note">Years shown are approximate and have not been independently verified.</p></div></section>
+
+<section id="social" class="view subpage">
+  <button class="back" onclick="show('home')">‹ Home</button>
+  <div class="box">
+    <h2>Social Media</h2>
+    <p class="note" style="text-align:center;margin-bottom:18px">Explore verified and official profiles on various networks.</p>
+    <div id="socialList" class="social-list"></div>
+  </div>
+</section>
+
+<!-- ============ USER PROFILE PAGE ============ -->
+<section id="userProfile" class="view subpage">
+  <button class="back" onclick="show('home')">‹ Home</button>
+  <div class="box">
+    <div class="profile-hero">
+      <img class="profile-avatar" id="upAvatar" src="" alt="User Avatar">
+      <h2 class="profile-name" id="upName">User</h2>
+      <div class="profile-username" id="upUsername">@user</div>
+      <div class="profile-email" id="upEmail"></div>
+    </div>
+    <div class="profile-link-box">
+      <input type="text" id="upLink" readonly>
+      <button onclick="copyProfileLink()">Copy</button>
+    </div>
+    <div class="profile-actions">
+      <button class="action" onclick="openMyDashboard()">⚙️ My Dashboard</button>
+      <button class="action" style="background:#552222;border-color:#ff8888" onclick="userLogout()">🔒 Logout</button>
+    </div>
+  </div>
+</section>
+</main></div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div id="authModal">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuthModal()">×</button>
+    <h2 style="color:var(--gold-2);margin:0 0 4px;font-weight:400;font-style:italic;text-align:center;font-size:24px">Welcome</h2>
+    <p style="font-size:12.5px;color:rgba(201,216,162,.85);margin:0 0 14px;font-family:Arial,sans-serif;text-align:center">Sign in or create your account</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+    </div>
+    <button class="auth-google" onclick="googleAuth()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="auth-or">OR</div>
+    <div id="regFields" style="display:none">
+      <input type="text" id="regUsername" class="admin-input" placeholder="Username" autocomplete="username">
+    </div>
+    <input type="email" id="authEmail" class="admin-input" placeholder="Email" autocomplete="email">
+    <input type="password" id="authPass" class="admin-input" placeholder="Password (min 6 characters)" autocomplete="current-password">
+    <button class="auth-submit" id="authSubmitBtn" onclick="submitAuth()">Login</button>
+    <div class="auth-msg" id="authMsg"></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN MODAL ============ -->
+<div id="adminModal">
+  <div class="modal-box">
+    <h2 style="color:var(--gold-2);margin:0 0 10px;font-weight:400;font-style:italic">Admin Security Login</h2>
+    <p style="font-size:12.5px;color:rgba(201,216,162,.85);margin-bottom:15px;font-family:Arial,sans-serif">Enter administrator credentials to proceed.</p>
+    <input type="email" id="adminEmail" class="admin-input" placeholder="Admin Email" autocomplete="email">
+    <input type="password" id="adminPass" class="admin-input" placeholder="Password" autocomplete="current-password">
+    <div style="display:flex;gap:10px;margin-top:14px;justify-content:center">
+      <button class="action" onclick="handleAdminLogin()">Log In</button>
+      <button class="action" style="background:#552222;border-color:#ff8888" onclick="closeAdminModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div id="adminDashboardView">
+  <div class="adm-topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="adm-hamburger" onclick="toggleSidebar()">☰</button>
+      <span style="font-size:16px;font-weight:700;letter-spacing:1.5px;font-family:Arial,sans-serif">ADMIN PORTAL</span>
+    </div>
+    <div class="adm-avatar-box" id="admAvatarContainer" onclick="toggleAvatarDropdown(event)">
+      <img src="https://api.dicebear.com/7.x/bottts/svg?seed=AdminSathi&backgroundColor=234b35" class="adm-avatar-img" id="admAvatarImg" alt="Admin Avatar" title="Account Menu">
+    </div>
+  </div>
+
+  <!-- Fixed dropdown (outside topbar so it is never clipped) -->
+  <div class="adm-dropdown" id="admDropdown">
+    <div class="adm-dd-head" id="admDdHead">Administrator</div>
+    <button type="button" class="adm-dropdown-item" onclick="exitToSite(event)">🌐 Back to User Site</button>
+    <button type="button" class="adm-dropdown-item" onclick="openMyProfileFromAdmin(event)">👤 My Profile</button>
+    <button type="button" class="adm-dropdown-item" onclick="handleAdminLogout(event)">🔒 Logout</button>
+  </div>
+
+  <div class="adm-sidebar-overlay" id="admOverlay" onclick="toggleSidebar(false)"></div>
+  <div class="adm-sidebar" id="admSidebar">
+    <div style="padding:10px 18px 16px;border-bottom:1px solid #234b35;color:var(--gold-2);font-weight:700;font-size:12px;letter-spacing:2px;font-family:Arial,sans-serif">MENU</div>
+    <button class="adm-side-btn active" onclick="switchAdminSection('admDashboard')">📊 Dashboard</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admGallery')">🖼️ Gallery</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admAddress')">🏡 Residential Address</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admEducation')">🎓 Educational Background</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admTimeline')">📚 Academic Timeline</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admSocial')">🌐 Social Media</button>
+    <button class="adm-side-btn" id="admUsersBtn" style="display:none" onclick="switchAdminSection('admUsers')">👥 Users</button>
+    <button class="adm-side-btn" id="admMyProfileBtn" style="display:none" onclick="gotoMyProfile()">👤 My Profile</button>
+    <button class="adm-side-btn" onclick="switchAdminSection('admSettings')">⚙️ Settings</button>
+  </div>
+
+  <div class="adm-content" onclick="closeAllActionDropdowns(event)">
+    <div id="scopeBanner">
+      <span id="scopeBannerText">Viewing another user's data</span>
+      <button onclick="exitUserScope()">✕ Exit</button>
+    </div>
+    <div id="admUsers" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Registered Users</h3>
+        <p class="note" style="margin-bottom:16px">All registered users. Click <b>View</b> to open that user's full data and download their content.</p>
+        <div id="admUsersList"><p class="note" style="text-align:center">Loading users…</p></div>
+      </div>
+    </div>
+    <div id="admDashboard" class="adm-sec">
+      <div class="adm-card" id="admExportCard" style="display:none">
+        <h3>Download / Export</h3>
+        <p class="note" style="margin-bottom:14px">Download everything currently shown or opened in the dashboard.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="action" onclick="exportScopeJson()">⬇️ Export all data (JSON)</button>
+          <button class="action" onclick="exportScopePhotos()">🖼️ Download all photos</button>
+        </div>
+      </div>
+      <div class="adm-card">
+        <h3>System Overview &amp; Stats</h3>
+        <p class="note" style="margin-bottom:18px">Quick summary of all profile information currently stored.</p>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Total Photos</div><div class="stat-number" id="statTotalPhotos">0</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Active: <span id="statActivePhotos">0</span> | Disabled: <span id="statDisabledPhotos">0</span></div></div>
+          <div class="stat-card"><div class="stat-label">Total Views / Likes</div><div class="stat-number" id="statTotalViews">0</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Likes: <span id="statTotalLikes">0</span></div></div>
+          <div class="stat-card"><div class="stat-label">Address Fields</div><div class="stat-number" id="statAddressCount">9</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Configured Fields</div></div>
+          <div class="stat-card"><div class="stat-label">Education Records</div><div class="stat-number" id="statEduCount">0</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Degrees / Levels</div></div>
+          <div class="stat-card"><div class="stat-label">Timeline Rows</div><div class="stat-number" id="statTimelineCount">0</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Academic Years</div></div>
+          <div class="stat-card"><div class="stat-label">Active Social Profiles</div><div class="stat-number" id="statSocialCount">0</div><div style="font-size:11px;color:#c9d8a2;font-family:Arial,sans-serif">Platforms Connected</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admGallery" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Manage Gallery</h3>
+        <div class="adm-tabs">
+          <button class="adm-tab active" id="tabAddPhoto" onclick="switchGalleryTab('add')">➕ Add Photo</button>
+          <button class="adm-tab" id="tabListPhoto" onclick="switchGalleryTab('list')">📑 Photo List (<span id="photoCountBadge">0</span>)</button>
+        </div>
+        <div id="panelAddPhoto">
+          <div style="background:#132a1e;padding:12px;border-radius:12px;border:1px solid rgba(207,224,168,.2);margin-bottom:12px">
+            <label class="label">Option 1: Upload Photo File</label>
+            <input type="file" id="admPhotoFile" class="admin-input" accept="image/*">
+            <div style="text-align:center;color:var(--gold-2);margin:6px 0;font-size:12px;font-weight:700;font-family:Arial,sans-serif">― OR ―</div>
+            <label class="label">Option 2: Direct Image URL</label>
+            <input type="url" id="admPhotoUrlInput" class="admin-input" placeholder="https://i.postimg.cc/... or https://i.ibb.co/...">
+          </div>
+          <label class="label">Photo Title</label>
+          <input type="text" id="admPhotoTitle" class="admin-input" placeholder="e.g. Traditional Outfit, Campus Walk">
+          <label class="label">Photo Description</label>
+          <textarea id="admPhotoDesc" class="admin-input" style="height:80px;resize:vertical" placeholder="Enter photo story or memories..."></textarea>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap">
+            <button class="action" id="uploadBtn" onclick="handleGalleryPhotoSubmit()">Save Photo</button>
+            <span id="uploadStatus" style="font-size:13px;color:var(--gold-2);font-family:Arial,sans-serif"></span>
+          </div>
+        </div>
+        <div id="panelListPhoto" style="display:none"><div id="admPhotoListContainer"></div></div>
+      </div>
+    </div>
+
+    <div id="admAddress" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Manage Residential Address</h3>
+        <p class="note" style="margin-bottom:16px">Edit any address field below. Changes will immediately sync to the user profile.</p>
+        <div class="fields" id="admAddressFields"></div>
+        <div style="margin-top:16px">
+          <button class="action" onclick="saveAddressFromAdmin()">Save Address</button>
+          <span id="saveAddrStatus" style="margin-left:12px;color:var(--gold-2);font-size:13px;font-family:Arial,sans-serif"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="admEducation" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Add New Education Record</h3>
+        <label class="label">Level / Degree</label>
+        <input type="text" id="admEduLevel" class="admin-input" placeholder="e.g. Primary School, College, University">
+        <label class="label">Institution Name</label>
+        <input type="text" id="admEduName" class="admin-input" placeholder="e.g. Carmichael College, Rangpur">
+        <label class="label">Details / EIIN / Notes</label>
+        <input type="text" id="admEduDetails" class="admin-input" placeholder="e.g. EIIN: 127434 • Rangpur Sadar">
+        <button class="action" onclick="addEducationRecord()">Add Educational Item</button>
+      </div>
+      <div class="adm-card"><h3>Existing Education Records</h3><div id="admEduList"></div></div>
+    </div>
+
+    <div id="admTimeline" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Add Timeline Year</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><label class="label">Class / Level</label><input type="text" id="admTimelineClass" class="admin-input" placeholder="e.g. Class 10, Honors 1st Year"></div>
+          <div><label class="label">Year</label><input type="text" id="admTimelineYear" class="admin-input" placeholder="e.g. 2026"></div>
+        </div>
+        <button class="action" style="margin-top:10px" onclick="addTimelineRecord()">Add Timeline Row</button>
+      </div>
+      <div class="adm-card"><h3>Current Timeline Entries</h3><div id="admTimelineList"></div></div>
+    </div>
+
+    <div id="admSocial" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>Manage Social Media Links</h3>
+        <div class="fields" id="admSocialInputs"></div>
+        <div style="margin-top:16px">
+          <button class="action" onclick="saveSocialLinksAdmin()">Save All Social Links</button>
+          <span id="saveSocialStatus" style="margin-left:12px;color:var(--gold-2);font-size:13px;font-family:Arial,sans-serif"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="admSettings" class="adm-sec" style="display:none">
+      <div class="adm-card">
+        <h3>General &amp; Profile Settings</h3>
+        <div class="setting-block">
+          <div class="setting-title">Profile Name</div>
+          <input type="text" id="setProfileName" class="admin-input" placeholder="Enter Full Name">
+        </div>
+        <div class="setting-block">
+          <div class="setting-title">Profile Photo (Direct Link or Direct Upload)</div>
+          <label class="label">Option 1: Image URL</label>
+          <input type="url" id="setProfilePhotoUrl" class="admin-input" placeholder="https://i.postimg.cc/..." oninput="handlePhotoUrlInput(this.value)">
+          <label class="label" style="margin-top:8px;display:block">Option 2: Direct Photo Upload</label>
+          <input type="file" id="setProfilePhotoFile" class="admin-input" accept="image/*" onchange="uploadProfilePhoto(this)">
+          <div id="profilePhotoUploadStatus" style="font-size:13px;color:var(--gold-2);margin-top:4px;font-family:Arial,sans-serif"></div>
+        </div>
+        <div class="setting-block">
+          <div class="setting-title">Welcome Text</div>
+          <textarea id="setWelcomeText" class="admin-input" style="height:90px;resize:vertical"></textarea>
+        </div>
+        <div class="setting-block">
+          <div class="setting-title">Homepage Buttons Customization (Name &amp; Icon)</div>
+          <p class="note" style="margin-top:0">Customize labels and icons for all 5 homepage buttons. You can provide an Emoji, Image URL or upload an Icon.</p>
+          <div id="navButtonsSettingList"></div>
+        </div>
+        <div style="margin-top:16px">
+          <button class="action" onclick="saveAllSettings()">Save Settings</button>
+          <span id="saveSettingsStatus" style="margin-left:12px;color:var(--gold-2);font-size:13px;font-family:Arial,sans-serif"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. CONTENT PROTECTION ENGINE
+   ========================================================= */
+function activateBlackout(){
+  const s=document.getElementById('privacyShield');
+  if(s) s.style.display='flex';
+  document.body.classList.add('blackout-active');
+}
+function deactivateBlackout(){
+  const s=document.getElementById('privacyShield');
+  if(s) s.style.display='none';
+  document.body.classList.remove('blackout-active');
+}
+
+// Multi-finger touch (screenshot gesture / screen recorder overlay)
+window.addEventListener('touchstart',e=>{
+  if(e.touches && e.touches.length>=2){activateBlackout();setTimeout(deactivateBlackout,1800);}
+},{passive:true});
+
+// Window blur / focus loss (notification shade, recorder start, app switch)
+window.addEventListener('blur',()=>{activateBlackout();});
+window.addEventListener('focus',()=>{setTimeout(deactivateBlackout,300);});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){activateBlackout();}else{setTimeout(deactivateBlackout,300);}
+});
+
+// Context menu, drag, selection
+document.addEventListener('contextmenu',e=>{e.preventDefault();return false;});
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+
+// Keyboard capture shortcuts
+window.addEventListener('keydown',e=>{
+  if(e.key==='PrintScreen'||e.keyCode===44||e.code==='PrintScreen'){
+    e.preventDefault();
+    if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText('').catch(()=>{});}
+    activateBlackout();setTimeout(deactivateBlackout,2000);
+    return false;
+  }
+  if((e.ctrlKey||e.metaKey)&&['s','p','u','c'].includes(e.key.toLowerCase())){e.preventDefault();return false;}
+  if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();return false;}
+});
+
+// Long-press save guard on images
+document.addEventListener('touchstart',e=>{
+  if(e.target && e.target.tagName==='IMG'){e.preventDefault();}
+},{passive:false});
+
+/* =========================================================
+   2. FIREBASE
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyAR5S14ZSG3qCzZvCN-24CQIi5z0bH5YfU",
+  authDomain: "talegram-bot-4ae42.firebaseapp.com",
+  databaseURL: "https://talegram-bot-4ae42-default-rtdb.firebaseio.com",
+  projectId: "talegram-bot-4ae42",
+  storageBucket: "talegram-bot-4ae42.firebasestorage.app",
+  messagingSenderId: "770346972621",
+  appId: "1:770346972621:web:8dee825451641de49d0084"
+};
+if(!firebase.apps.length){firebase.initializeApp(firebaseConfig);}
+const auth=firebase.auth();
+const db=firebase.database();
+try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
+
+const ALLOWED_ADMIN_UID="RUM7nvGPPOhNubS9jwhXUd4rHLD3";
+
+/* ---- scope helpers ---- */
+let dashboardOpen=false;
+let siteSnapshot=null;
+let viewScopeUid=null;      // admin viewing another user
+let currentUser=null;
+let currentProfile=null;
+let isAdmin=false;
+
+function scopeRoot(){
+  if(viewScopeUid) return 'user_data/'+viewScopeUid;
+  if(isAdmin) return 'site_data';
+  return currentUser ? 'user_data/'+currentUser.uid : 'site_data';
+}
+function sref(path){ return db.ref(scopeRoot()+'/'+path); }
+function isUserScope(){ return !!(viewScopeUid || (!isAdmin && currentUser)); }
+const IMGBB_API_KEYS=[
+  "21f6154320bfcc5b46a18fe97474e5da",
+  "f2d82257a479b76204a2cbc6a3bf53f8",
+  "58803afb96323820443f4fff779d52e0"
+];
+
+/* =========================================================
+   3. LOCAL CACHE & FALLBACK DATA
+   ========================================================= */
+let siteSettings=JSON.parse(localStorage.getItem('cached_settings'))||{
+  profileName:"Israt Jahan Sathi",
+  profilePhoto:"https://i.postimg.cc/tCbnFKF3/IMG-20261129-155317-858.jpg",
+  welcomeText:"Welcome to my personal profile. Explore my photos, address, education and academic timeline.",
+  navButtons:[
+    {id:"gallery",label:"Gallery",icon:"🖼️"},
+    {id:"address",label:"Residential Address",icon:"🏡"},
+    {id:"education",label:"Educational Background",icon:"🎓"},
+    {id:"timeline",label:"Academic Timeline",icon:"📚"},
+    {id:"social",label:"Social Media",icon:"🌐"}
+  ]
+};
+
+let addrData=JSON.parse(localStorage.getItem('cached_addr'))||[
+  ['Village','Maheshpur'],['Ward No','01'],['Union','Mominpur Union'],
+  ['Post Office','Mominpur'],['Post Code','5400 (not independently verified)'],
+  ['Upazila','Rangpur Sadar'],['District','Rangpur'],['Division','Rangpur'],['Country','Bangladesh']
+];
+
+let eduData=JSON.parse(localStorage.getItem('cached_edu'))||[
+  {id:'e1',title:'Primary School (Class 1–5)',name:'Mominpur Government Primary School',details:'Exact school details not independently verified.'},
+  {id:'e2',title:'High School (Class 6–10)',name:'Kharua Badha BL High School',details:'EIIN: 127434 • Mominpur Union • Rangpur Sadar • Rangpur'},
+  {id:'e3',title:'College (HSC)',name:'Carmichael College, Rangpur',details:'Rangpur Sadar • College EIIN not confirmed'}
+];
+
+let timelineData=JSON.parse(localStorage.getItem('cached_timeline'))||[
+  {id:'t1',level:'Class 1',year:2015},{id:'t2',level:'Class 2',year:2016},
+  {id:'t3',level:'Class 3',year:2017},{id:'t4',level:'Class 4',year:2018},
+  {id:'t5',level:'Class 5',year:2019},{id:'t6',level:'Class 6',year:2020},
+  {id:'t7',level:'Class 7',year:2021},{id:'t8',level:'Class 8',year:2022},
+  {id:'t9',level:'Class 9',year:2023},{id:'t10',level:'Class 10',year:2024},
+  {id:'t11',level:'HSC 1st Year',year:2025},{id:'t12',level:'HSC 2nd Year',year:2026}
+];
+
+const socialPlatforms=[
+  {name:'Facebook',bg:'#1877F2',color:'#1877F2',btnBg:'#1877F2',icon:`<svg viewBox="0 0 24 24" width="28" height="28"><path fill="#ffffff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`},
+  {name:'Instagram',bg:'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',color:'#d6249f',btnBg:'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',icon:`<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#ffffff" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`},
+  {name:'YouTube',bg:'#FF0000',color:'#FF0000',btnBg:'#FF0000',icon:`<svg viewBox="0 0 24 24" width="28" height="28"><path fill="#ffffff" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`},
+  {name:'TikTok',bg:'#000000',color:'#00f2fe',btnBg:'#010101',icon:`<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#25F4EE" d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-2.887 2.887 2.896 2.896 0 0 1-2.887-2.887 2.896 2.896 0 0 1 2.887-2.887c.287 0 .563.042.825.12V9.387a6.34 6.34 0 0 0-.825-.054A6.335 6.335 0 0 0 3.15 15.672 6.335 6.335 0 0 0 9.487 22a6.335 6.335 0 0 0 6.337-6.328V9.174a8.163 8.163 0 0 0 4.765 1.512V7.24a4.814 4.814 0 0 1-1-.554z"/><path fill="#FE2C55" d="M18.589 5.686a4.793 4.793 0 0 1-3.77-4.245V1h-3.445v13.672a2.896 2.896 0 0 1-2.887 2.887 2.896 2.896 0 0 1-2.887-2.887 2.896 2.896 0 0 1 2.887-2.887c.287 0 .563.042.825.12V8.387a6.34 6.34 0 0 0-.825-.054A6.335 6.335 0 0 0 2.15 14.672 6.335 6.335 0 0 0 8.487 21a6.335 6.335 0 0 0 6.337-6.328V8.174a8.163 8.163 0 0 0 4.765 1.512V6.24a4.814 4.814 0 0 1-1-.554z"/><path fill="#ffffff" d="M19.089 6.186a4.793 4.793 0 0 1-3.77-4.245V1.5h-3.445v13.672a2.896 2.896 0 0 1-2.887 2.887 2.896 2.896 0 0 1-2.887-2.887 2.896 2.896 0 0 1 2.887-2.887c.287 0 .563.042.825.12V8.887a6.34 6.34 0 0 0-.825-.054A6.335 6.335 0 0 0 2.65 15.172 6.335 6.335 0 0 0 8.987 21.5a6.335 6.335 0 0 0 6.337-6.328V8.674a8.163 8.163 0 0 0 4.765 1.512V6.74a4.814 4.814 0 0 1-1-.554z"/></svg>`},
+  {name:'LinkedIn',bg:'#0A66C2',color:'#0A66C2',btnBg:'#0A66C2',icon:`<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#ffffff" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`},
+  {name:'X',bg:'#000000',color:'#ffffff',btnBg:'#111111',icon:`<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#ffffff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`},
+  {name:'Website',bg:'linear-gradient(135deg, #10b981, #047857)',color:'#10b981',btnBg:'#059669',icon:`<svg viewBox="0 0 24 24" width="26" height="26"><path fill="#ffffff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`}
+];
+
+let socialLinks=JSON.parse(localStorage.getItem('cached_social'))||{};
+let galleryPhotos=JSON.parse(localStorage.getItem('cached_gallery'))||[];
+let activeViewingPhotoId=null;
+
+/* =========================================================
+   4. PUBLIC RENDERING
+   ========================================================= */
+function show(id){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  if(id==='gallery') renderPublicGallery();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function card(k,v){
+  const icons={'Village':'⌂','Ward No':'▦','Union':'⌖','Post Office':'✉','Post Code':'⌑','Upazila':'⌂','District':'◈','Division':'✦','Country':'◎'};
+  return `<div class="premium-card"><div class="pc-label">${icons[k]||'✦'} &nbsp; ${k}</div><div class="pc-value">${v}</div></div>`;
+}
+
+function eduCard(x,idx){
+  const icons=['🏫','🎓','🏛️','📚','🎯'];
+  return `<div class="premium-card education-card"><div class="edu-head"><div class="edu-icon">${icons[idx%icons.length]}</div><div><div class="edu-title">${x.title}</div><div class="edu-name">${x.name}</div></div></div><div class="edu-details">${x.details}</div></div>`;
+}
+
+function renderPublicAddress(){document.getElementById('addressFields').innerHTML=addrData.map(x=>card(x[0],x[1])).join('');}
+function renderPublicEducation(){document.getElementById('educationFields').innerHTML=eduData.map((x,i)=>eduCard(x,i)).join('');}
+function renderPublicTimeline(){document.getElementById('timelineRows').innerHTML=timelineData.map(x=>`<tr><td>${x.level}</td><td>${x.year}</td></tr>`).join('');}
+
+function renderPublicSettings(){
+  document.getElementById('userProfileName').innerText=siteSettings.profileName||"Israt Jahan Sathi";
+  document.getElementById('docTitle').innerText=(siteSettings.profileName||"Israt Jahan Sathi")+" • Personal Profile";
+  const plName=document.getElementById('plName');
+  if(plName) plName.innerText=siteSettings.profileName||"Israt Jahan Sathi";
+  const portrait=document.getElementById('userPortrait');
+  const newSrc=siteSettings.profilePhoto||"https://i.postimg.cc/tCbnFKF3/IMG-20261129-155317-858.jpg";
+  if(portrait.getAttribute('src')!==newSrc) portrait.src=newSrc;
+  document.getElementById('userWelcomeText').innerText=siteSettings.welcomeText||"";
+
+  const navContainer=document.getElementById('homeNavContainer');
+  if(siteSettings.navButtons && siteSettings.navButtons.length){
+    navContainer.innerHTML=siteSettings.navButtons.map(btn=>{
+      let iconHtml='';
+      if(btn.icon && (btn.icon.startsWith('http://')||btn.icon.startsWith('https://')||btn.icon.startsWith('data:'))){
+        iconHtml=`<img src="${btn.icon}" alt="icon">`;
+      }else{iconHtml=btn.icon||'✦';}
+      return `<button class="navbtn" onclick="show('${btn.id}')">
+        <span class="nav-icon-slot">${iconHtml}</span>
+        <span class="nav-btn-text">${esc(btn.label)}</span>
+        <span class="chev">›</span>
+      </button>`;
+    }).join('');
+  }
+}
+
+function renderPublicGallery(){
+  const holder=document.getElementById('galleryGrid');
+  const activePhotos=galleryPhotos.filter(p=>!p.disabled);
+  if(!activePhotos.length){
+    holder.innerHTML='<p class="note" style="grid-column:1/-1;text-align:center">No photos available at the moment.</p>';
+    return;
+  }
+  holder.innerHTML=activePhotos.map(p=>`
+    <div class="photo-card" onclick="openPhoto('${p.id}')">
+      <div class="protected-photo-wrapper">
+        <img src="${p.url}" alt="${esc(p.title)}" loading="lazy" decoding="async">
+        <div class="anti-theft-watermark" style="font-size:9px;letter-spacing:1px">PROTECTED</div>
+        <div class="img-security-guard"></div>
+      </div>
+      <div class="caption">${esc(p.title||'Untitled')}</div>
+    </div>
+  `).join('');
+}
+
+function openPhoto(id){
+  const p=galleryPhotos.find(x=>x.id===id);
+  if(!p) return;
+  activeViewingPhotoId=id;
+  document.getElementById('detailImg').src=p.url;
+  document.getElementById('detailTitle').textContent=p.title||'Untitled';
+  document.getElementById('detailText').textContent=p.description||'No details provided.';
+  const watermarkText=(siteSettings.profileName||'ISRAT JAHAN SATHI').toUpperCase()+' • DO NOT COPY';
+  document.getElementById('detailWatermark').innerText=watermarkText;
+  p.views=(p.views||0)+1;
+  document.getElementById('detailViews').innerText=p.views;
+  document.getElementById('detailLikes').innerText=p.likes||0;
+  updateLikeBtnState(id);
+  localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+  show('photoDetail');
+  db.ref('site_data/gallery/'+id+'/views').set(p.views).catch(()=>{});}
+
+function updateLikeBtnState(id){
+  const isLiked=localStorage.getItem('photo_liked_'+id)==='true';
+  const likeBtn=document.getElementById('detailLikeBtn');
+  const likeIcon=document.getElementById('detailLikeIcon');
+  if(isLiked){likeBtn.classList.add('liked');likeIcon.innerText='❤️';}
+  else{likeBtn.classList.remove('liked');likeIcon.innerText='🤍';}
+}
+
+function handleLikeClick(){
+  if(!activeViewingPhotoId) return;
+  const id=activeViewingPhotoId;
+  const p=galleryPhotos.find(x=>x.id===id);
+  if(!p) return;
+  const isLiked=localStorage.getItem('photo_liked_'+id)==='true';
+  let curLikes=p.likes||0;
+  if(isLiked){curLikes=Math.max(0,curLikes-1);localStorage.setItem('photo_liked_'+id,'false');}
+  else{curLikes+=1;localStorage.setItem('photo_liked_'+id,'true');}
+  p.likes=curLikes;
+  document.getElementById('detailLikes').innerText=curLikes;
+  updateLikeBtnState(id);
+  localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+  updateDashboardStats();
+  db.ref('site_data/gallery/'+id+'/likes').set(curLikes).catch(()=>{});
+}
+
+function renderSocial(){
+  const holder=document.getElementById('socialList');
+  holder.innerHTML=socialPlatforms.map(platform=>{
+    let url=socialLinks[platform.name]||'';
+    return `
+      <div class="social-card-premium">
+        <div class="social-icon-wrapper" style="background: ${platform.bg};">${platform.icon}</div>
+        <div class="social-details">
+          <div class="social-platform-title">${platform.name}<span class="social-verified-badge" title="Official Profile">✓</span></div>
+          <div class="social-url-text">${url?esc(url):'Not configured yet'}</div>
+        </div>
+        <div>
+          <button class="social-visit-btn"
+            style="background: ${url?platform.btnBg:'#334e3d'}; border: 1px solid ${url?'transparent':'#577860'};"
+            ${url?'':'disabled'}
+            onclick="visitSocial('${platform.name}')">
+            ${url?'Visit ↗':'Off'}
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function visitSocial(name){let u=socialLinks[name];if(u) window.open(u,'_blank');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+renderPublicSettings();
+renderPublicAddress();
+renderPublicEducation();
+renderPublicTimeline();
+renderSocial();
+renderPublicGallery();
+
+try{ bindDataListeners('site_data',true); }catch(e){}
+try{ refreshAuthUI(); }catch(e){}
+
+/* =========================================================
+   5. PRELOADER + AUDIO
+   ========================================================= */
+(function(){
+  const pre=document.getElementById('preloader');
+  const fill=document.getElementById('plFill');
+  const pct=document.getElementById('plPct');
+  const status=document.getElementById('plStatus');
+  const bgm=document.getElementById('bgm');
+  const hint=document.getElementById('soundHint');
+
+  let progress=0, target=0, done=false;
+  const start=performance.now();
+  const MIN_MS=2600;
+
+  // --- audio: try to start, fall back to a tap prompt ---
+  let mutedPref=localStorage.getItem('bgm-muted');
+  function tryPlay(){
+    if(mutedPref==='true') return;
+    bgm.volume=0.55;
+    const pr=bgm.play();
+    if(pr && pr.catch){
+      pr.catch(()=>{ hint.classList.add('show'); });
+    }
+  }
+  tryPlay();
+  hint.addEventListener('click',()=>{
+    mutedPref='false';
+    localStorage.setItem('bgm-muted','false');
+    bgm.volume=0.55;
+    bgm.play().then(()=>hint.classList.remove('show')).catch(()=>{});
+  });
+  // any first interaction also unlocks audio
+  const unlock=()=>{
+    if(mutedPref!=='true' && bgm.paused){ bgm.volume=0.55; bgm.play().then(()=>hint.classList.remove('show')).catch(()=>{}); }
+    window.removeEventListener('pointerdown',unlock);
+    window.removeEventListener('touchstart',unlock);
+  };
+  window.addEventListener('pointerdown',unlock,{passive:true});
+  window.addEventListener('touchstart',unlock,{passive:true});
+
+  // --- image preloading ---
+  const urls=new Set();
+  if(siteSettings.profilePhoto) urls.add(siteSettings.profilePhoto);
+  galleryPhotos.filter(p=>!p.disabled).forEach(p=>{if(p.url) urls.add(p.url);});
+  const list=[...urls];
+  let loaded=0;
+  const total=list.length;
+
+  function bump(){
+    loaded++;
+    const ratio=total?loaded/total:1;
+    target=Math.min(96, 18+ratio*78);
+    if(loaded>=total) target=100;
+  }
+
+  if(total===0){ target=100; }
+  else{
+    list.forEach(u=>{
+      const im=new Image();
+      im.onload=im.onerror=bump;
+      im.src=u;
+    });
+  }
+
+  // safety: never hang
+  setTimeout(()=>{target=100;},9000);
+
+  function tick(now){
+    const elapsed=now-start;
+    // ease progress toward target
+    progress+=(target-progress)*0.10;
+    if(progress>99.4 && target>=100 && elapsed>=MIN_MS) progress=100;
+    if(progress>99.4 && elapsed<MIN_MS) progress=Math.min(progress,99);
+
+    const shown=Math.floor(progress);
+    fill.style.width=shown+'%';
+    pct.textContent=shown+'%';
+    if(shown<35) status.textContent='Preparing experience';
+    else if(shown<70) status.textContent='Loading gallery';
+    else if(shown<95) status.textContent='Polishing details';
+    else status.textContent='Welcome';
+
+    if(progress>=100 && !done && elapsed>=MIN_MS){
+      done=true;
+      finish();
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function finish(){
+    pre.classList.add('done');
+    document.body.classList.add('site-ready');
+    setTimeout(()=>{ if(pre && pre.parentNode) pre.style.display='none'; },1000);
+  }
+
+  requestAnimationFrame(tick);
+})();
+
+/* =========================================================
+   6. 3D TILT (pointer-fine only, rAF throttled)
+   ========================================================= */
+(function(){
+  if(!window.matchMedia || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const SEL='.navbtn,.premium-card,.social-card-premium,.photo-card';
+  let raf=null, cur=null, ev=null;
+
+  function apply(){
+    raf=null;
+    if(!cur||!ev) return;
+    const r=cur.getBoundingClientRect();
+    const px=(ev.clientX-r.left)/r.width-0.5;
+    const py=(ev.clientY-r.top)/r.height-0.5;
+    cur.style.transform=`perspective(900px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-3px)`;
+  }
+
+  document.addEventListener('pointermove',e=>{
+    const t=e.target.closest ? e.target.closest(SEL) : null;
+    if(t!==cur){
+      if(cur) cur.style.transform='';
+      cur=t;
+    }
+    if(!cur) return;
+    ev=e;
+    if(!raf) raf=requestAnimationFrame(apply);
+  },{passive:true});
+
+  document.addEventListener('pointerleave',()=>{
+    if(cur){cur.style.transform='';cur=null;}
+  },{passive:true});
+})();
+
+/* =========================================================
+   7. HEART ICON — 10 TAPS FOR ADMIN
+   ========================================================= */
+let heartClicks=0;
+let heartTimer=null;
+
+function heartTap(){
+  heartClicks++;
+  clearTimeout(heartTimer);
+  heartTimer=setTimeout(()=>{heartClicks=0;},3500);
+  if(heartClicks>=10){
+    heartClicks=0;
+    const cur=auth.currentUser;
+    if(cur && cur.uid===ALLOWED_ADMIN_UID){openAdminDashboard();}
+    else if(cur){show('userProfile');renderUserProfilePage();}
+    else{openAdminModal();}
+  }
+}
+
+function openAdminModal(){document.getElementById('adminModal').classList.add('show');}
+function closeAdminModal(){document.getElementById('adminModal').classList.remove('show');}
+
+/* =========================================================
+   8. AUTH — ADMIN + USER (Google / Email)
+   ========================================================= */
+let authMode='login';
+
+function openAuthModal(){
+  if(currentUser){ show('userProfile'); renderUserProfilePage(); return; }
+  document.getElementById('authModal').classList.add('show');
+  setAuthMsg('');
+}
+function closeAuthModal(){document.getElementById('authModal').classList.remove('show');}
+function switchAuthTab(mode){
+  authMode=mode;
+  document.getElementById('tabLogin').classList.toggle('active',mode==='login');
+  document.getElementById('tabRegister').classList.toggle('active',mode==='register');
+  document.getElementById('regFields').style.display=mode==='register'?'block':'none';
+  document.getElementById('authSubmitBtn').textContent=mode==='register'?'Create Account':'Login';
+  document.getElementById('authPass').setAttribute('autocomplete',mode==='register'?'new-password':'current-password');
+  setAuthMsg('');
+}
+function setAuthMsg(t,cls){
+  const el=document.getElementById('authMsg');
+  el.textContent=t||'';
+  el.className='auth-msg'+(cls?' '+cls:'');
+}
+
+function submitAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  const uname=document.getElementById('regUsername').value.trim();
+  if(!email||!pass){setAuthMsg('Please enter email and password.','err');return;}
+  if(pass.length<6){setAuthMsg('Password must be at least 6 characters.','err');return;}
+  if(authMode==='register' && !uname){setAuthMsg('Please choose a username.','err');return;}
+  const btn=document.getElementById('authSubmitBtn');
+  btn.disabled=true;
+  setAuthMsg('Please wait…');
+
+  const finish=(user,extra)=>{
+    ensureUserProfile(user,extra).then(()=>{
+      btn.disabled=false;
+      closeAuthModal();
+      setAuthMsg('');
+      refreshAuthUI();
+      show('userProfile');
+      renderUserProfilePage();
+    }).catch(e=>{btn.disabled=false;setAuthMsg(e.message||'Profile error','err');});
+  };
+
+  if(authMode==='register'){
+    auth.createUserWithEmailAndPassword(email,pass)
+      .then(cred=>{
+        const u=cred.user;
+        return u.updateProfile({displayName:uname}).catch(()=>{}).then(()=>finish(u,{username:uname}));
+      })
+      .catch(err=>{btn.disabled=false;setAuthMsg(friendlyAuthError(err),'err');});
+  }else{
+    auth.signInWithEmailAndPassword(email,pass)
+      .then(cred=>finish(cred.user,{}))
+      .catch(err=>{btn.disabled=false;setAuthMsg(friendlyAuthError(err),'err');});
+  }
+}
+
+function googleAuth(){
+  const provider=new firebase.auth.GoogleAuthProvider();
+  setAuthMsg('Opening Google…');
+  auth.signInWithPopup(provider)
+    .then(cred=>{
+      const u=cred.user;
+      return ensureUserProfile(u,{}).then(()=>{
+        closeAuthModal();setAuthMsg('');refreshAuthUI();
+        show('userProfile');renderUserProfilePage();
+      });
+    })
+    .catch(err=>{
+      if(err && (err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment')){
+        auth.signInWithRedirect(provider).catch(e=>setAuthMsg(friendlyAuthError(e),'err'));
+      }else{setAuthMsg(friendlyAuthError(err),'err');}
+    });
+}
+
+function friendlyAuthError(err){
+  const c=err&&err.code||'';
+  const map={
+    'auth/invalid-email':'That email address is not valid.',
+    'auth/user-not-found':'No account found with this email.',
+    'auth/wrong-password':'Incorrect password.',
+    'auth/invalid-credential':'Incorrect email or password.',
+    'auth/email-already-in-use':'This email is already registered. Try logging in.',
+    'auth/weak-password':'Password is too weak (min 6 characters).',
+    'auth/too-many-requests':'Too many attempts. Please try again later.',
+    'auth/popup-closed-by-user':'Google sign-in was cancelled.',
+    'auth/network-request-failed':'Network error. Check your connection.',
+    'auth/operation-not-allowed':'This sign-in method is not enabled in Firebase.'
+  };
+  return map[c]||(err&&err.message)||'Something went wrong.';
+}
+
+/* Create/refresh the user's profile record */
+function ensureUserProfile(user,extra){
+  const ref=db.ref('user_data/'+user.uid+'/profile');
+  return ref.once('value').then(snap=>{
+    const existing=snap.val()||{};
+    const uname=(extra&&extra.username)||existing.username||(user.email?user.email.split('@')[0]:'user');
+    const data={
+      uid:user.uid,
+      email:user.email||existing.email||'',
+      username:uname,
+      displayName:existing.displayName||user.displayName||uname,
+      photoURL:existing.photoURL||user.photoURL||'',
+      createdAt:existing.createdAt||Date.now(),
+      lastLogin:Date.now()
+    };
+    return ref.update(data).then(()=>data);
+  });
+}
+
+function refreshAuthUI(){
+  const ico=document.getElementById('authBtnIco');
+  const txt=document.getElementById('authBtnTxt');
+  if(!ico||!txt) return;
+  if(currentUser){
+    const photo=(currentProfile&&currentProfile.photoURL)||currentUser.photoURL||'';
+    const name=(currentProfile&&(currentProfile.displayName||currentProfile.username))||currentUser.displayName||'Profile';
+    ico.innerHTML=photo?`<img src="${esc(photo)}" alt="">`:'👤';
+    txt.textContent=name.length>14?name.slice(0,13)+'…':name;
+  }else{
+    ico.innerHTML='👤';
+    txt.textContent='Login';
+  }
+}
+
+function renderUserProfilePage(){
+  if(!currentUser) return;
+  document.querySelectorAll('#userProfile .profile-actions').forEach(el=>el.style.display='');
+  const p=currentProfile||{};
+  const name=p.displayName||currentUser.displayName||p.username||'User';
+  const uname=p.username||(currentUser.email?currentUser.email.split('@')[0]:'user');
+  const photo=p.photoURL||currentUser.photoURL||'https://api.dicebear.com/7.x/initials/svg?seed='+encodeURIComponent(name);
+  document.getElementById('upAvatar').src=photo;
+  document.getElementById('upName').textContent=name;
+  document.getElementById('upUsername').textContent='@'+uname;
+  document.getElementById('upEmail').textContent=p.email||currentUser.email||'';
+  const link=location.origin+location.pathname+'?u='+currentUser.uid;
+  document.getElementById('upLink').value=link;
+}
+
+function copyProfileLink(){
+  const inp=document.getElementById('upLink');
+  inp.select();
+  const done=()=>{const b=inp.nextElementSibling;const t=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=t,1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inp.value).then(done).catch(()=>{document.execCommand('copy');done();});}
+  else{document.execCommand('copy');done();}
+}
+
+function userLogout(){
+  auth.signOut().then(()=>{
+    currentUser=null;currentProfile=null;isAdmin=false;viewScopeUid=null;
+    bindDataListeners('site_data',true);
+    refreshAuthUI();
+    show('home');
+  });
+}
+
+/* ---- Admin login (heart 10 taps) ---- */
+function handleAdminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const pass=document.getElementById('adminPass').value;
+  if(!email||!pass){alert('Please enter both Email and Password.');return;}
+  auth.signInWithEmailAndPassword(email,pass)
+    .then(cred=>{
+      const user=cred.user;
+      if(user.uid===ALLOWED_ADMIN_UID){closeAdminModal();openAdminDashboard();}
+      else{alert('This account is not the administrator. You are signed in as a normal user.');closeAdminModal();refreshAuthUI();}
+    })
+    .catch(err=>{alert('Authentication error: '+friendlyAuthError(err));});
+}
+
+function handleAdminLogout(event){
+  if(event){event.stopPropagation();event.preventDefault();}
+  closeAvatarDropdown();
+  auth.signOut().then(()=>{
+    dashboardOpen=false;
+    document.getElementById('adminDashboardView').classList.remove('active');
+    currentUser=null;currentProfile=null;isAdmin=false;viewScopeUid=null;
+    refreshAuthUI();
+    show('home');
+  }).catch(()=>{
+    document.getElementById('adminDashboardView').classList.remove('active');
+  });
+}
+
+function exitToSite(event){
+  if(event){event.stopPropagation();event.preventDefault();}
+  closeAvatarDropdown();
+  dashboardOpen=false;
+  viewScopeUid=null;
+  document.getElementById('scopeBanner').classList.remove('show');
+  bindDataListeners('site_data',true);
+  document.getElementById('adminDashboardView').classList.remove('active');
+  show('home');
+}
+
+function openMyProfileFromAdmin(event){
+  if(event){event.stopPropagation();event.preventDefault();}
+  closeAvatarDropdown();
+  dashboardOpen=false;
+  document.getElementById('adminDashboardView').classList.remove('active');
+  show('userProfile');
+  renderUserProfilePage();
+}
+
+function openAdminDashboard(){
+  dashboardOpen=true;
+  bindDataListeners('site_data',true);
+  document.getElementById('adminDashboardView').classList.add('active');
+  const ub=document.getElementById('admUsersBtn');
+  if(ub) ub.style.display='';
+  const hd=document.getElementById('admDdHead');
+  if(hd) hd.textContent='Administrator';
+  initAdminDataPanels();
+  updateDashboardStats();
+  loadUsersList();
+}
+
+function openMyDashboard(){
+  if(!currentUser){openAuthModal();return;}
+  if(isAdmin){openAdminDashboard();return;}
+  // normal user gets the same dashboard, scoped to their own data
+  dashboardOpen=true;
+  bindDataListeners(scopeRoot(),true);
+  document.getElementById('adminDashboardView').classList.add('active');
+  document.getElementById('admUsersBtn').style.display='none';
+  const mp=document.getElementById('admMyProfileBtn');
+  if(mp) mp.style.display='';
+  document.getElementById('admDdHead').textContent='My Account';
+  initAdminDataPanels();
+  updateDashboardStats();
+}
+
+function gotoMyProfile(){
+  dashboardOpen=false;
+  bindDataListeners('site_data',true);
+  document.getElementById('adminDashboardView').classList.remove('active');
+  show('userProfile');
+  renderUserProfilePage();
+}
+
+/* ---- Auth state ---- */
+auth.onAuthStateChanged(user=>{
+  currentUser=user||null;
+  isAdmin=!!(user && user.uid===ALLOWED_ADMIN_UID);
+  if(user){
+    db.ref('user_data/'+user.uid+'/profile').once('value').then(s=>{
+      currentProfile=s.val()||{};
+      refreshAuthUI();
+      if(document.getElementById('userProfile').classList.contains('active')) renderUserProfilePage();
+    }).catch(()=>{refreshAuthUI();});
+    if(isAdmin){
+      const ub=document.getElementById('admUsersBtn');
+      if(ub) ub.style.display='';
+      const mp0=document.getElementById('admMyProfileBtn');
+      if(mp0) mp0.style.display='';
+      document.getElementById('admDdHead').textContent='Administrator';
+    }else if(user){
+      const mp=document.getElementById('admMyProfileBtn');
+      if(mp) mp.style.display='';
+    }
+  }else{
+    currentProfile=null;
+    viewScopeUid=null;
+    refreshAuthUI();
+  }
+  // NOTE: public site always reads site_data; dashboard binds its own scope on open
+  // deep link ?u=uid
+  const q=new URLSearchParams(location.search);
+  const target=q.get('u');
+  if(target && !viewScopeUid){ openPublicUserProfile(target); }
+});
+
+/* =========================================================
+   9. TOPBAR DROPDOWN & SIDEBAR
+   ========================================================= */
+function toggleAvatarDropdown(event){
+  if(event){event.stopPropagation();event.preventDefault();}
+  const dd=document.getElementById('admDropdown');
+  if(dd) dd.classList.toggle('open');
+}
+function closeAvatarDropdown(){
+  const dd=document.getElementById('admDropdown');
+  if(dd) dd.classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const container=document.getElementById('admAvatarContainer');
+  const dd=document.getElementById('admDropdown');
+  if(dd && dd.classList.contains('open')){
+    if(!(container && container.contains(e.target)) && !dd.contains(e.target)){closeAvatarDropdown();}
+  }
+});
+
+function toggleSidebar(forcedState){
+  const sidebar=document.getElementById('admSidebar');
+  const overlay=document.getElementById('admOverlay');
+  const isOpen=(forcedState!==undefined)?forcedState:!sidebar.classList.contains('open');
+  if(isOpen){sidebar.classList.add('open');overlay.classList.add('open');}
+  else{sidebar.classList.remove('open');overlay.classList.remove('open');}
+}
+
+function switchAdminSection(sectionId,btn){
+  document.querySelectorAll('.adm-sec').forEach(s=>s.style.display='none');
+  const sec=document.getElementById(sectionId);
+  if(sec) sec.style.display='block';
+  document.querySelectorAll('.adm-side-btn').forEach(b=>b.classList.remove('active'));
+  const target=btn||(window.event&&window.event.currentTarget);
+  if(target && target.classList) target.classList.add('active');
+  toggleSidebar(false);
+  if(sectionId==='admUsers') loadUsersList();
+  updateDashboardStats();
+}
+
+/* ---- downloads (admin) ---- */
+function downloadBlobUrl(url,filename){
+  fetch(url,{mode:'cors'}).then(r=>r.blob()).then(b=>{
+    const a=document.createElement('a');
+    const obj=URL.createObjectURL(b);
+    a.href=obj;a.download=filename||'download';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(obj),4000);
+  }).catch(()=>{ window.open(url,'_blank'); });
+}
+
+function exportScopeJson(){
+  if(!isAdmin && !currentUser) return;
+  const payload={
+    scope:scopeRoot(), exportedAt:new Date().toISOString(),
+    settings:siteSettings, address:addrData, education:eduData,
+    timeline:timelineData, social:socialLinks, gallery:galleryPhotos
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  const obj=URL.createObjectURL(blob);
+  a.href=obj;a.download='profile-data-'+Date.now()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(obj),4000);
+}
+
+function exportScopePhotos(){
+  if(!galleryPhotos.length){alert('No photos to download.');return;}
+  galleryPhotos.forEach((p,i)=>{
+    if(!p.url) return;
+    setTimeout(()=>downloadBlobUrl(p.url,'photo-'+(i+1)+'-'+(p.title||'image')+'.jpg'),i*700);
+  });
+}
+
+function downloadPhoto(id){
+  const p=galleryPhotos.find(x=>x.id===id);
+  if(!p||!p.url) return;
+  downloadBlobUrl(p.url,(p.title||'photo')+'.jpg');
+}
+
+/* =========================================================
+   10. REALTIME SYNC (scope-aware)
+   ========================================================= */
+function resetScopeData(){
+  siteSettings={
+    profileName:'New Member',
+    profilePhoto:'',
+    welcomeText:'Welcome to my profile.',
+    navButtons:[
+      {id:'gallery',label:'Gallery',icon:'🖼️'},
+      {id:'address',label:'Residential Address',icon:'🏠'},
+      {id:'education',label:'Educational Background',icon:'🎓'},
+      {id:'timeline',label:'Academic Timeline',icon:'📚'},
+      {id:'social',label:'Social Media',icon:'🌐'}
+    ]
+  };
+  addrData=[['Village',''],['Ward No',''],['Union',''],['Post Office',''],['Post Code',''],['Upazila',''],['District',''],['Division',''],['Country','']];
+  eduData=[];
+  timelineData=[];
+  socialLinks={};
+  galleryPhotos=[];
+  renderPublicSettings();renderPublicAddress();renderPublicEducation();renderPublicTimeline();renderSocial();renderPublicGallery();
+}
+
+let boundRoot=null;
+function bindDataListeners(root,force){
+  root=root||'site_data';
+  if(!force && boundRoot===root) return;
+  boundRoot=root;
+  if(root!=='site_data') resetScopeData();
+  ['settings','address','education','timeline','social','gallery'].forEach(k=>{
+    db.ref(root+'/'+k).off();
+  });
+
+  db.ref(root+'/settings').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val){
+      siteSettings=val;
+      localStorage.setItem('cached_settings',JSON.stringify(val));
+      renderPublicSettings();
+      populateAdminSettings();
+    }
+  });
+
+  db.ref(root+'/address').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val && Array.isArray(val)){
+      addrData=val;
+      localStorage.setItem('cached_addr',JSON.stringify(val));
+      renderPublicAddress();
+      populateAdminAddress();
+      updateDashboardStats();
+    }
+  });
+
+  db.ref(root+'/education').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val){
+      eduData=Object.keys(val).map(key=>({id:key,...val[key]}));
+      localStorage.setItem('cached_edu',JSON.stringify(eduData));
+    }
+    renderPublicEducation();
+    renderAdminEducationList();
+    updateDashboardStats();
+  });
+
+  db.ref(root+'/timeline').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val){
+      timelineData=Object.keys(val).map(key=>({id:key,...val[key]}));
+      localStorage.setItem('cached_timeline',JSON.stringify(timelineData));
+    }
+    renderPublicTimeline();
+    renderAdminTimelineList();
+    updateDashboardStats();
+  });
+
+  db.ref(root+'/social').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val){
+      socialLinks=val;
+      localStorage.setItem('cached_social',JSON.stringify(val));
+      renderSocial();
+      populateAdminSocial();
+      updateDashboardStats();
+    }
+  });
+
+  db.ref(root+'/gallery').on('value',snapshot=>{
+    const val=snapshot.val();
+    if(val){
+      galleryPhotos=Object.keys(val).map(key=>({id:key,...val[key]}));
+      localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+    }else{galleryPhotos=[];}
+    const badge=document.getElementById('photoCountBadge');
+    if(badge) badge.innerText=galleryPhotos.length;
+    renderPublicGallery();
+    renderAdminPhotoList();
+    updateDashboardStats();
+  });
+}
+
+/* =========================================================
+   10b. USERS LIST (admin) + PUBLIC USER PROFILE
+   ========================================================= */
+function loadUsersList(){
+  const holder=document.getElementById('admUsersList');
+  if(!holder) return;
+  db.ref('user_data').once('value').then(snap=>{
+    const all=snap.val()||{};
+    const rows=Object.keys(all).map(uid=>{
+      const p=(all[uid]&&all[uid].profile)||{};
+      return {uid, ...p};
+    }).filter(u=>u.uid);
+    if(!rows.length){
+      holder.innerHTML='<p class="note" style="text-align:center">No registered users yet.</p>';
+      return;
+    }
+    rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    holder.innerHTML=rows.map(u=>{
+      const name=u.displayName||u.username||'User';
+      const photo=u.photoURL||'https://api.dicebear.com/7.x/initials/svg?seed='+encodeURIComponent(name);
+      return `<div class="user-row">
+        <img src="${esc(photo)}" alt="">
+        <div class="u-info">
+          <div class="u-name">${esc(name)}</div>
+          <div class="u-meta">@${esc(u.username||'user')} • ${esc(u.email||'')}</div>
+        </div>
+        <button class="u-view" onclick="viewUserData('${u.uid}')">View</button>
+      </div>`;
+    }).join('');
+  }).catch(()=>{
+    holder.innerHTML='<p class="note" style="text-align:center">Could not load users.</p>';
+  });
+}
+
+function viewUserData(uid){
+  if(!isAdmin) return;
+  viewScopeUid=uid;
+  bindDataListeners('user_data/'+uid,true);
+  const banner=document.getElementById('scopeBanner');
+  const txt=document.getElementById('scopeBannerText');
+  db.ref('user_data/'+uid+'/profile').once('value').then(s=>{
+    const p=s.val()||{};
+    txt.textContent='Viewing: '+(p.displayName||p.username||uid);
+  });
+  banner.classList.add('show');
+  const ec=document.getElementById('admExportCard');
+  if(ec) ec.style.display='block';
+  switchAdminSection('admDashboard');
+  initAdminDataPanels();
+  updateDashboardStats();
+}
+
+function exitUserScope(){
+  viewScopeUid=null;
+  document.getElementById('scopeBanner').classList.remove('show');
+  const ec=document.getElementById('admExportCard');
+  if(ec) ec.style.display='none';
+  bindDataListeners('site_data',true);
+  initAdminDataPanels();
+  updateDashboardStats();
+}
+
+/* Public profile view via ?u=uid */
+function openPublicUserProfile(uid){
+  db.ref('user_data/'+uid+'/profile').once('value').then(s=>{
+    const p=s.val();
+    if(!p) return;
+    const name=p.displayName||p.username||'User';
+    const photo=p.photoURL||'https://api.dicebear.com/7.x/initials/svg?seed='+encodeURIComponent(name);
+    document.getElementById('upAvatar').src=photo;
+    document.getElementById('upName').textContent=name;
+    document.getElementById('upUsername').textContent='@'+(p.username||'user');
+    document.getElementById('upEmail').textContent=p.email||'';
+    document.getElementById('upLink').value=location.origin+location.pathname+'?u='+uid;
+    document.querySelectorAll('#userProfile .profile-actions').forEach(el=>el.style.display='none');
+    show('userProfile');
+  }).catch(()=>{});
+}
+
+/* =========================================================
+   11. DASHBOARD STATS
+   ========================================================= */
+function updateDashboardStats(){
+  const activePhotos=galleryPhotos.filter(p=>!p.disabled).length;
+  const disabledPhotos=galleryPhotos.length-activePhotos;
+  const activeSocials=Object.values(socialLinks).filter(u=>u&&u.trim().length>0).length;
+  let totalViews=0,totalLikes=0;
+  galleryPhotos.forEach(p=>{totalViews+=(p.views||0);totalLikes+=(p.likes||0);});
+
+  const set=(id,v)=>{const el=document.getElementById(id);if(el) el.innerText=v;};
+  set('statTotalPhotos',galleryPhotos.length);
+  set('statActivePhotos',activePhotos);
+  set('statDisabledPhotos',disabledPhotos);
+  set('statTotalViews',totalViews);
+  set('statTotalLikes',totalLikes);
+  set('statAddressCount',addrData.length);
+  set('statEduCount',eduData.length);
+  set('statTimelineCount',timelineData.length);
+  set('statSocialCount',activeSocials);
+}
+
+/* =========================================================
+   12. ADMIN ACTIONS & IMGBB UPLOADER
+   ========================================================= */
+function initAdminDataPanels(){
+  populateAdminAddress();
+  renderAdminEducationList();
+  renderAdminTimelineList();
+  populateAdminSocial();
+  populateAdminSettings();
+  renderAdminPhotoList();
+  updateDashboardStats();
+}
+
+function switchGalleryTab(tab){
+  if(tab==='add'){
+    document.getElementById('panelAddPhoto').style.display='block';
+    document.getElementById('panelListPhoto').style.display='none';
+    document.getElementById('tabAddPhoto').classList.add('active');
+    document.getElementById('tabListPhoto').classList.remove('active');
+  }else{
+    document.getElementById('panelAddPhoto').style.display='none';
+    document.getElementById('panelListPhoto').style.display='block';
+    document.getElementById('tabAddPhoto').classList.remove('active');
+    document.getElementById('tabListPhoto').classList.add('active');
+    renderAdminPhotoList();
+  }
+}
+
+async function uploadToImgBB(file){
+  let finalErr='Unable to connect to image upload service.';
+  for(let i=0;i<IMGBB_API_KEYS.length;i++){
+    const key=IMGBB_API_KEYS[i];
+    try{
+      const formData=new FormData();
+      formData.append('image',file);
+      const resp=await fetch(`https://api.imgbb.com/1/upload?key=${key}`,{method:'POST',body:formData});
+      const json=await resp.json();
+      if(json && json.success && json.data && (json.data.url||json.data.display_url)){
+        return json.data.url||json.data.display_url;
+      }else if(json && json.error && json.error.message){finalErr=json.error.message;}
+    }catch(e){finalErr=e&&e.message?e.message:'Network issue';}
+  }
+  try{
+    const base64Str=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result.split(',')[1]);
+      reader.onerror=()=>reject(new Error('Local file read failed'));
+      reader.readAsDataURL(file);
+    });
+    for(let i=0;i<IMGBB_API_KEYS.length;i++){
+      const key=IMGBB_API_KEYS[i];
+      try{
+        const body=new URLSearchParams();
+        body.append('image',base64Str);
+        const resp=await fetch(`https://api.imgbb.com/1/upload?key=${key}`,{
+          method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()
+        });
+        const json=await resp.json();
+        if(json && json.success && json.data && (json.data.url||json.data.display_url)){
+          return json.data.url||json.data.display_url;
+        }else if(json && json.error && json.error.message){finalErr=json.error.message;}
+      }catch(e){finalErr=e&&e.message?e.message:'Network error';}
+    }
+  }catch(err){finalErr=err.message||'File encoding error';}
+  throw new Error(finalErr);
+}
+
+async function handleGalleryPhotoSubmit(){
+  const fileInput=document.getElementById('admPhotoFile');
+  const urlInput=document.getElementById('admPhotoUrlInput');
+  const titleInput=document.getElementById('admPhotoTitle');
+  const descInput=document.getElementById('admPhotoDesc');
+  const statusSpan=document.getElementById('uploadStatus');
+  const uploadBtn=document.getElementById('uploadBtn');
+
+  const file=fileInput.files && fileInput.files[0];
+  const directUrl=urlInput.value.trim();
+
+  if(!file && !directUrl){alert('Please select an image file OR enter a Direct Image URL.');return;}
+
+  const title=titleInput.value.trim()||'Untitled Photo';
+  const description=descInput.value.trim()||'';
+
+  uploadBtn.disabled=true;
+  statusSpan.innerText='Processing... Please wait.';
+
+  try{
+    let finalImageUrl=directUrl;
+    if(file){
+      statusSpan.innerText='Uploading to ImgBB...';
+      finalImageUrl=await uploadToImgBB(file);
+    }
+    const newId='p_'+Date.now();
+    const newPhoto={id:newId,title,description,url:finalImageUrl,disabled:false,views:0,likes:0,timestamp:Date.now()};
+
+    galleryPhotos.unshift(newPhoto);
+    localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+    renderPublicGallery();
+    renderAdminPhotoList();
+    updateDashboardStats();
+    sref('gallery/'+newId).set(newPhoto).catch(()=>{});
+
+    statusSpan.innerText='Photo Saved Successfully!';
+    fileInput.value='';urlInput.value='';titleInput.value='';descInput.value='';
+    setTimeout(()=>{statusSpan.innerText='';},3000);
+    switchGalleryTab('list');
+  }catch(error){
+    alert('Error saving photo: '+(error.message||error));
+    statusSpan.innerText='Failed!';
+  }finally{uploadBtn.disabled=false;}
+}
+
+function renderAdminPhotoList(){
+  const holder=document.getElementById('admPhotoListContainer');
+  if(!holder) return;
+  if(!galleryPhotos.length){
+    holder.innerHTML='<p class="note" style="text-align:center">No photos uploaded yet.</p>';
+    return;
+  }
+  holder.innerHTML=galleryPhotos.map(p=>`
+    <div class="adm-photo-item">
+      <img src="${p.url}" class="adm-photo-thumb" alt="">
+      <div class="adm-photo-info">
+        <div class="adm-photo-title">${esc(p.title)}</div>
+        <div class="adm-photo-stats">
+          👁️ ${p.views||0} Views | ❤️ ${p.likes||0} Likes |
+          <span class="badge ${p.disabled?'badge-disabled':'badge-active'}">${p.disabled?'Disabled':'Active'}</span>
+        </div>
+      </div>
+      <div class="adm-action-container">
+        <button class="adm-action-btn" onclick="togglePhotoActionDropdown('${p.id}', event)">View ▾</button>
+        <div class="adm-photo-dropdown" id="dropdown_${p.id}">
+          <button onclick="downloadPhoto('${p.id}')">⬇️ Download</button>
+          <button onclick="editPhotoAdmin('${p.id}')">✏️ Edit</button>
+          <button onclick="toggleDisablePhoto('${p.id}', ${!p.disabled})">${p.disabled?'👁️ Enable':'🚫 Disable'}</button>
+          <button onclick="deletePhotoAdmin('${p.id}')">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePhotoActionDropdown(id,event){
+  if(event) event.stopPropagation();
+  const dropdown=document.getElementById('dropdown_'+id);
+  if(!dropdown) return;
+  const isOpen=dropdown.classList.contains('show');
+  closeAllActionDropdowns();
+  if(!isOpen) dropdown.classList.add('show');
+}
+
+function closeAllActionDropdowns(){document.querySelectorAll('.adm-photo-dropdown').forEach(d=>d.classList.remove('show'));}
+
+function toggleDisablePhoto(id,newState){
+  closeAllActionDropdowns();
+  const p=galleryPhotos.find(x=>x.id===id);
+  if(p){
+    p.disabled=newState;
+    localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+    renderPublicGallery();renderAdminPhotoList();updateDashboardStats();
+  }
+  sref('gallery/'+id).update({disabled:newState}).catch(()=>{});
+}
+
+function editPhotoAdmin(id){
+  closeAllActionDropdowns();
+  const p=galleryPhotos.find(x=>x.id===id);
+  if(!p) return;
+  const newTitle=prompt('Edit Title:',p.title);
+  if(newTitle===null) return;
+  const newDesc=prompt('Edit Description:',p.description);
+  if(newDesc===null) return;
+  p.title=newTitle.trim();p.description=newDesc.trim();
+  localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+  renderPublicGallery();renderAdminPhotoList();
+  sref('gallery/'+id).update({title:p.title,description:p.description}).catch(()=>{});
+}
+
+function deletePhotoAdmin(id){
+  closeAllActionDropdowns();
+  if(confirm('Are you sure you want to permanently delete this photo?')){
+    galleryPhotos=galleryPhotos.filter(x=>x.id!==id);
+    localStorage.setItem('cached_gallery',JSON.stringify(galleryPhotos));
+    renderPublicGallery();renderAdminPhotoList();updateDashboardStats();
+    sref('gallery/'+id).remove().catch(()=>{});
+  }
+}
+
+/* --- ADDRESS --- */
+function populateAdminAddress(){
+  const holder=document.getElementById('admAddressFields');
+  if(!holder) return;
+  holder.innerHTML=addrData.map(([key,val],idx)=>`
+    <div class="field">
+      <label class="label">${key}</label>
+      <input type="text" id="admAddr_${idx}" class="admin-input" value="${esc(val)}">
+    </div>
+  `).join('');
+}
+
+function saveAddressFromAdmin(){
+  const status=document.getElementById('saveAddrStatus');
+  const newAddr=addrData.map(([key],idx)=>{
+    const inputVal=document.getElementById(`admAddr_${idx}`).value.trim();
+    return [key,inputVal];
+  });
+  addrData=newAddr;
+  localStorage.setItem('cached_addr',JSON.stringify(newAddr));
+  renderPublicAddress();updateDashboardStats();
+  status.innerText='Saving...';
+  sref('address').set(newAddr)
+    .then(()=>{status.innerText='Saved Successfully!';setTimeout(()=>{status.innerText='';},3000);})
+    .catch(()=>{status.innerText='Saved in Browser!';setTimeout(()=>{status.innerText='';},3000);});
+}
+
+/* --- EDUCATION --- */
+function renderAdminEducationList(){
+  const holder=document.getElementById('admEduList');
+  if(!holder) return;
+  if(!eduData.length){holder.innerHTML='<p class="note">No education records found.</p>';return;}
+  holder.innerHTML=eduData.map(item=>`
+    <div class="adm-photo-item">
+      <div style="flex:1">
+        <div style="font-size:11px;color:var(--lime);font-weight:700;font-family:Arial,sans-serif">${esc(item.title)}</div>
+        <div style="font-size:15px;color:#fff;font-family:Arial,sans-serif">${esc(item.name)}</div>
+        <div style="font-size:12px;color:#ccc;font-family:Arial,sans-serif">${esc(item.details)}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="action" style="padding:6px 10px;font-size:12px" onclick="editEducation('${item.id}')">Edit</button>
+        <button class="action" style="padding:6px 10px;font-size:12px;background:#552222;border-color:#ff7777" onclick="deleteEducation('${item.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addEducationRecord(){
+  const title=document.getElementById('admEduLevel').value.trim();
+  const name=document.getElementById('admEduName').value.trim();
+  const details=document.getElementById('admEduDetails').value.trim();
+  if(!title||!name){alert('Please provide at least Level and Institution name.');return;}
+  const newId='e_'+Date.now();
+  const newRecord={id:newId,title,name,details};
+  eduData.push(newRecord);
+  localStorage.setItem('cached_edu',JSON.stringify(eduData));
+  renderPublicEducation();renderAdminEducationList();updateDashboardStats();
+  sref('education/'+newId).set({title,name,details}).catch(()=>{});
+  document.getElementById('admEduLevel').value='';
+  document.getElementById('admEduName').value='';
+  document.getElementById('admEduDetails').value='';
+}
+
+function editEducation(id){
+  const item=eduData.find(x=>x.id===id);
+  if(!item) return;
+  const newTitle=prompt('Class/Level:',item.title);
+  if(newTitle===null) return;
+  const newName=prompt('Institution Name:',item.name);
+  if(newName===null) return;
+  const newDetails=prompt('Details / EIIN:',item.details);
+  if(newDetails===null) return;
+  item.title=newTitle.trim();item.name=newName.trim();item.details=newDetails.trim();
+  localStorage.setItem('cached_edu',JSON.stringify(eduData));
+  renderPublicEducation();renderAdminEducationList();
+  sref('education/'+id).update({title:item.title,name:item.name,details:item.details}).catch(()=>{});
+}
+
+function deleteEducation(id){
+  if(confirm('Delete this education entry?')){
+    eduData=eduData.filter(x=>x.id!==id);
+    localStorage.setItem('cached_edu',JSON.stringify(eduData));
+    renderPublicEducation();renderAdminEducationList();updateDashboardStats();
+    sref('education/'+id).remove().catch(()=>{});
+  }
+}
+
+/* --- TIMELINE --- */
+function renderAdminTimelineList(){
+  const holder=document.getElementById('admTimelineList');
+  if(!holder) return;
+  if(!timelineData.length){holder.innerHTML='<p class="note">No timeline rows.</p>';return;}
+  holder.innerHTML=timelineData.map(item=>`
+    <div class="adm-photo-item">
+      <div style="flex:1;font-family:Arial,sans-serif">
+        <span style="color:var(--gold-2);font-weight:700">${esc(item.level)}</span>:
+        <span style="color:#fff">${esc(item.year)}</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="action" style="padding:6px 10px;font-size:12px" onclick="editTimeline('${item.id}')">Edit</button>
+        <button class="action" style="padding:6px 10px;font-size:12px;background:#552222;border-color:#ff7777" onclick="deleteTimeline('${item.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addTimelineRecord(){
+  const level=document.getElementById('admTimelineClass').value.trim();
+  const year=document.getElementById('admTimelineYear').value.trim();
+  if(!level||!year){alert('Please enter both Class / Level and Year.');return;}
+  const newId='t_'+Date.now();
+  const newRecord={id:newId,level,year};
+  timelineData.push(newRecord);
+  localStorage.setItem('cached_timeline',JSON.stringify(timelineData));
+  renderPublicTimeline();renderAdminTimelineList();updateDashboardStats();
+  sref('timeline/'+newId).set({level,year}).catch(()=>{});
+  document.getElementById('admTimelineClass').value='';
+  document.getElementById('admTimelineYear').value='';
+}
+
+function editTimeline(id){
+  const item=timelineData.find(x=>x.id===id);
+  if(!item) return;
+  const newLevel=prompt('Class / Level:',item.level);
+  if(newLevel===null) return;
+  const newYear=prompt('Year:',item.year);
+  if(newYear===null) return;
+  item.level=newLevel.trim();item.year=newYear.trim();
+  localStorage.setItem('cached_timeline',JSON.stringify(timelineData));
+  renderPublicTimeline();renderAdminTimelineList();
+  sref('timeline/'+id).update({level:item.level,year:item.year}).catch(()=>{});
+}
+
+function deleteTimeline(id){
+  if(confirm('Delete this timeline row?')){
+    timelineData=timelineData.filter(x=>x.id!==id);
+    localStorage.setItem('cached_timeline',JSON.stringify(timelineData));
+    renderPublicTimeline();renderAdminTimelineList();updateDashboardStats();
+    sref('timeline/'+id).remove().catch(()=>{});
+  }
+}
+
+/* --- SOCIAL --- */
+function populateAdminSocial(){
+  const holder=document.getElementById('admSocialInputs');
+  if(!holder) return;
+  holder.innerHTML=socialPlatforms.map(platform=>`
+    <div class="field">
+      <label class="label">${platform.name} URL</label>
+      <input type="text" id="admSocial_${platform.name}" class="admin-input" placeholder="https://..." value="${esc(socialLinks[platform.name]||'')}">
+    </div>
+  `).join('');
+}
+
+function saveSocialLinksAdmin(){
+  const status=document.getElementById('saveSocialStatus');
+  const updated={};
+  socialPlatforms.forEach(platform=>{
+    const el=document.getElementById(`admSocial_${platform.name}`);
+    if(!el) return;
+    const val=el.value.trim();
+    if(val) updated[platform.name]=val;
+  });
+  socialLinks=updated;
+  localStorage.setItem('cached_social',JSON.stringify(updated));
+  renderSocial();updateDashboardStats();
+  status.innerText='Saving...';
+  sref('social').set(updated)
+    .then(()=>{status.innerText='Social Links Saved!';setTimeout(()=>{status.innerText='';},3000);})
+    .catch(()=>{status.innerText='Saved in Browser!';setTimeout(()=>{status.innerText='';},3000);});
+}
+
+/* --- SETTINGS --- */
+function populateAdminSettings(){
+  const n=document.getElementById('setProfileName');
+  const p=document.getElementById('setProfilePhotoUrl');
+  const w=document.getElementById('setWelcomeText');
+  if(n) n.value=siteSettings.profileName||'';
+  if(p) p.value=siteSettings.profilePhoto||'';
+  if(w) w.value=siteSettings.welcomeText||'';
+
+  const holder=document.getElementById('navButtonsSettingList');
+  if(!holder) return;
+  holder.innerHTML=(siteSettings.navButtons||[]).map((btn,idx)=>`
+    <div class="btn-setting-row">
+      <div>
+        <label class="label">Button ${idx+1} Label (${btn.id})</label>
+        <input type="text" id="btnLabel_${idx}" class="admin-input" value="${esc(btn.label)}">
+      </div>
+      <div>
+        <label class="label">Icon (Emoji or Image URL)</label>
+        <input type="text" id="btnIcon_${idx}" class="admin-input" value="${esc(btn.icon)}">
+        <label class="label" style="margin-top:4px;display:block">Upload Icon Photo</label>
+        <input type="file" class="admin-input" accept="image/*" onchange="uploadButtonIcon(${idx}, this)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function handlePhotoUrlInput(val){
+  if(val && val.trim()){
+    siteSettings.profilePhoto=val.trim();
+    document.getElementById('userPortrait').src=val.trim();
+  }
+}
+
+async function uploadProfilePhoto(input){
+  const status=document.getElementById('profilePhotoUploadStatus');
+  if(!input.files||!input.files[0]) return;
+  status.innerText='Uploading photo to ImgBB... Please wait.';
+  try{
+    const url=await uploadToImgBB(input.files[0]);
+    document.getElementById('setProfilePhotoUrl').value=url;
+    siteSettings.profilePhoto=url;
+    localStorage.setItem('cached_settings',JSON.stringify(siteSettings));
+    document.getElementById('userPortrait').src=url;
+    sref('settings/profilePhoto').set(url).catch(()=>{});
+    status.innerText='Photo uploaded and applied to User Profile!';
+    setTimeout(()=>{status.innerText='';},4000);
+  }catch(e){
+    alert('Upload error: '+(e.message||e));
+    status.innerText='Upload failed!';
+  }
+}
+
+async function uploadButtonIcon(index,input){
+  if(!input.files||!input.files[0]) return;
+  alert('Uploading button icon to ImgBB... Please wait.');
+  try{
+    const url=await uploadToImgBB(input.files[0]);
+    document.getElementById('btnIcon_'+index).value=url;
+    alert('Icon uploaded! Click "Save Settings" below to apply.');
+  }catch(e){alert('Upload error: '+(e.message||e));}
+}
+
+function saveAllSettings(){
+  const status=document.getElementById('saveSettingsStatus');
+  const name=document.getElementById('setProfileName').value.trim();
+  const photo=document.getElementById('setProfilePhotoUrl').value.trim();
+  const welcome=document.getElementById('setWelcomeText').value.trim();
+
+  const newButtons=(siteSettings.navButtons||[]).map((btn,idx)=>{
+    const lblEl=document.getElementById(`btnLabel_${idx}`);
+    const icnEl=document.getElementById(`btnIcon_${idx}`);
+    const lbl=lblEl?lblEl.value.trim():btn.label;
+    const icn=icnEl?icnEl.value.trim():btn.icon;
+    return {id:btn.id,label:lbl||btn.label,icon:icn||btn.icon};
+  });
+
+  siteSettings={
+    profileName:name||"Israt Jahan Sathi",
+    profilePhoto:photo||siteSettings.profilePhoto||"https://i.postimg.cc/tCbnFKF3/IMG-20261129-155317-858.jpg",
+    welcomeText:welcome,
+    navButtons:newButtons
+  };
+
+  localStorage.setItem('cached_settings',JSON.stringify(siteSettings));
+  renderPublicSettings();
+
+  status.innerText='Saving Settings...';
+  sref('settings').set(siteSettings)
+    .then(()=>{status.innerText='Settings Saved Successfully!';setTimeout(()=>{status.innerText='';},3000);})
+    .catch(()=>{status.innerText='Saved in Browser!';setTimeout(()=>{status.innerText='';},3000);});
+}
+</script>
+</body>
+</html>
